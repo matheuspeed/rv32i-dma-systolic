@@ -98,6 +98,9 @@ O `make uvm` roda o sistema completo (CPU + firmware + DMA + acelerador) no ambi
 scoreboard, assertions e cobertura funcional. Testes, regressão e resultados em
 [`verif/uvm/README.md`](verif/uvm/README.md).
 
+O plano de verificação (features, testes, cobertura, assertions e critérios de fechamento) está em
+[`docs/plano_verificacao_v0.3.pdf`](docs/plano_verificacao_v0.3.pdf).
+
 ## Modelo de referência (golden model)
 
 O arquivo [`model/matmul_tiled.py`](model/matmul_tiled.py) calcula `C = A × B` exatamente
