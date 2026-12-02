@@ -1,5 +1,5 @@
 xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	24.09-s013: Started on Dec 02, 2026 at 17:17:37 -03
+TOOL:	xrun(64)	24.09-s013: Started on Dec 02, 2026 at 18:23:13 -03
 xrun
 	-uvm
 	-uvmhome CDNS-1.2
@@ -42,9 +42,6 @@ Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /cade
 file: ../rtl/dma/dma.v
 	module worklib.dma:v
 		errors: 0, warnings: 0
-file: ../verif/uvm/top/top_tb.sv
-	module worklib.top_tb:sv
-		errors: 0, warnings: 0
 	Elaborating the design hierarchy:
 		Caching library 'worklib' ....... Done
 	Top level design units:
@@ -58,56 +55,14 @@ file: ../verif/uvm/top/top_tb.sv
 		top_tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.mac:v <0x294f1225>
-			streams:   4, words:  1647
-		worklib.accel_top:v <0x228b1cfd>
-			streams:  18, words:  8438
 		worklib.dma:v <0x15f2cba2>
 			streams:  36, words: 22762
-		worklib.ALU:v <0x18348426>
-			streams:   1, words:  1360
-		worklib.mux2:v <0x2c541b91>
-			streams:   1, words:   234
-		worklib.extendImm:v <0x064dbd79>
-			streams:   2, words:  1450
-		worklib.regfile:v <0x5330babb>
-			streams:   5, words:  2485
-		worklib.control:v <0x0b0a8d44>
-			streams:   2, words:  9185
-		worklib.imem:v <0x495193a1>
-			streams:   2, words:   574
-		worklib.mux4:v <0x1ab4d178>
-			streams:   1, words:   362
-		worklib.adder:v <0x4caedaca>
-			streams:   1, words:   176
-		worklib.pc:v <0x23d1ce40>
-			streams:   2, words:   453
-		worklib.riscv_top:v <0x21aa337d>
-			streams:  10, words:  2795
-		worklib.top_tb:sv <0x162d8663>
+		worklib.top_tb:sv <0x648db2e4>
 			streams: 157, words: 177324
-		worklib.soc_env_pkg:sv <0x19155447>
-			streams: 122, words: 131807
-		worklib.soc_agent_pkg:sv <0x23b015e6>
-			streams: 510, words: 888508
-		worklib.soc_if:sv <0x5b8c33ae>
-			streams:  52, words: 37899
-		worklib.cdns_uvm_pkg:sv <0x7e187fe9>
-			streams: 237, words: 382393
-		worklib.cdns_uvmapi:svp <0x3908ea8f>
-			streams:  27, words: 30445
-		worklib.cdns_assert2uvm_pkg:sv <0x3af79952>
-			streams:   3, words:  1824
-		worklib.uvm_pkg:sv <0x1be705ec>
-			streams: 5292, words: 8328719
-		worklib.skew:v <0x53f86e33>
-			streams:  16, words:  8197
-		worklib.systolic_array:v <0x30dbdc43>
-			streams:   2, words:   601
-		worklib.soc_top:v <0x6429a908>
-			streams:   3, words:   495
-		worklib.dmem_dp:v <0x4a3b3912>
-			streams:  15, words: 14052
+		worklib.soc_env_pkg:sv <0x315cdc52>
+			streams: 124, words: 136265
+		worklib.soc_agent_pkg:sv <0x3f424fd0>
+			streams: 510, words: 896335
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
@@ -115,7 +70,7 @@ file: ../verif/uvm/top/top_tb.sv
 		Modules:                       37      18
 		Interfaces:                     1       1
 		Verilog packages:               7       7
-		Registers:                 17,279  12,040
+		Registers:                 17,281  12,045
 		Scalar wires:                  34       -
 		Expanded wires:               576      24
 		Vectored wires:               107       -
@@ -126,7 +81,7 @@ file: ../verif/uvm/top/top_tb.sv
 		Cont. assignments:             66      61
 		Pseudo assignments:             9       -
 		Assertions:                    10      10
-		Covergroup Instances:           0       3
+		Covergroup Instances:           0       4
 		SV Class declarations:        240     354
 		SV Class specializations:     462     462
 		Process Clocks:                41       5
@@ -167,14 +122,14 @@ Name                       Type                        Size  Value
 uvm_test_top               soc_directed_test           -     @1700
   env                      soc_env                     -     @1778
     agent                  soc_agent                   -     @1810
-      drv                  soc_driver                  -     @3377
-        rsp_port           uvm_analysis_port           -     @3477
-        seq_item_port      uvm_seq_item_pull_port      -     @3427
-      mon                  soc_monitor                 -     @2647
-        ap                 uvm_analysis_port           -     @2699
-      sqr                  soc_sequencer               -     @2730
-        rsp_export         uvm_analysis_export         -     @2790
-        seq_item_export    uvm_seq_item_pull_imp       -     @3346
+      drv                  soc_driver                  -     @3378
+        rsp_port           uvm_analysis_port           -     @3478
+        seq_item_port      uvm_seq_item_pull_port      -     @3428
+      mon                  soc_monitor                 -     @2648
+        ap                 uvm_analysis_port           -     @2700
+      sqr                  soc_sequencer               -     @2731
+        rsp_export         uvm_analysis_export         -     @2791
+        seq_item_export    uvm_seq_item_pull_imp       -     @3347
         arbitration_queue  array                       0     -    
         lock_queue         array                       0     -    
         num_last_reqs      integral                    32    'd1  
@@ -200,34 +155,36 @@ uvm_test_top               soc_directed_test           -     @1700
 ------------------------------------------------------------------
 
 SDI/Verilog Transaction Recording Facility Version 24.09-s013
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 2515000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=8, IRQ_EN=0, RESTART=1, Cycles=166)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 2515000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #1 [4x4x8] C[0][0]: esperado=0xffffed19 (-4839), obtido=0xffffed1a (-4838)
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 21115000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=8, N=8, K=24, IRQ_EN=1, RESTART=0, Cycles=1775)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21115000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[0][0]: esperado=0x00005a6a (23146), obtido=0x00005a6b (23147)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21115000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[0][4]: esperado=0xffffb1b7 (-20041), obtido=0xffffb1b8 (-20040)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21115000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[4][0]: esperado=0x000119ef (72175), obtido=0x000119f0 (72176)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21115000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[4][4]: esperado=0xffffe65a (-6566), obtido=0xffffe65b (-6565)
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 25265000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=17, IRQ_EN=1, RESTART=0, Cycles=330)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 25265000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #3 [4x4x17] C[0][0]: esperado=0x00044000 (278528), obtido=0x00044001 (278529)
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 26565000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=1, IRQ_EN=0, RESTART=0, Cycles=45)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 26565000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #4 [4x4x1] C[0][0]: esperado=0x00000000 (0), obtido=0x00000001 (1)
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 30415000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=16, IRQ_EN=0, RESTART=0, Cycles=300)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 30415000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #5 [4x4x16] C[0][0]: esperado=0xffffe371 (-7311), obtido=0xffffe372 (-7310)
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 37075000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=32, IRQ_EN=1, RESTART=1, Cycles=581)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 37075000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #6 [4x4x32] C[0][0]: esperado=0xffff1ca7 (-58201), obtido=0xffff1ca8 (-58200)
-UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 44025000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=33, IRQ_EN=0, RESTART=0, Cycles=610)
-UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 44025000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #7 [4x4x33] C[0][0]: esperado=0xfffefbb6 (-66634), obtido=0xfffefbb7 (-66633)
-UVM_INFO /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_objection.svh(1271) @ 44045000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-xmsim: *N,COVNSM: (File: ../verif/uvm/env/soc_coverage.sv, Line: 93):(Time: 44045 NS + 44) Sampling of covergroup type "soc_coverage::cg_soc" (../verif/uvm/env/soc_coverage.sv:7), referred in the statement is not enabled. As a result, coverage methods get_coverage(), get_inst_coverage(), get_hitcount(), and get_inst_hitcount() will return 0 coverage.
-xmsim: *N,COVNSM: (File: ../verif/uvm/env/soc_coverage.sv, Line: 93):(Time: 44045 NS + 44) Sampling of covergroup type "soc_coverage::cg_data" (../verif/uvm/env/soc_coverage.sv:63), referred in the statement is not enabled. As a result, coverage methods get_coverage(), get_inst_coverage(), get_hitcount(), and get_inst_hitcount() will return 0 coverage.
-UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 44045000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=0.00% | cg_data=0.00%
-UVM_INFO ../verif/uvm/env/soc_coverage.sv(103) @ 44045000: uvm_test_top.env.coverage [COV]   cg_soc: array_size=0.00% k_blocks=0.00% k_boundary=0.00% m_blocks=0.00% n_blocks=0.00% irq_mode=0.00% cross=0.00% restart=0.00% cross_restart=0.00%
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 2555000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=8, IRQ_EN=0, RESTART=1, EXTREMO=0, Cycles=166)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 2555000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #1 [4x4x8] C[0][0]: esperado=0x0000581d (22557), obtido=0x0000581e (22558)
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 21195000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=8, N=8, K=24, IRQ_EN=1, RESTART=0, EXTREMO=0, Cycles=1775)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21195000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[0][0]: esperado=0xfffedf30 (-73936), obtido=0xfffedf31 (-73935)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21195000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[0][4]: esperado=0xfffeeaa2 (-71006), obtido=0xfffeeaa3 (-71005)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21195000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[4][0]: esperado=0x000033ad (13229), obtido=0x000033ae (13230)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 21195000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #2 [8x8x24] C[4][4]: esperado=0x000032a5 (12965), obtido=0x000032a6 (12966)
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 25385000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=17, IRQ_EN=1, RESTART=0, EXTREMO=0, Cycles=330)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 25385000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #3 [4x4x17] C[0][0]: esperado=0x00044000 (278528), obtido=0x00044001 (278529)
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 26725000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=1, IRQ_EN=0, RESTART=0, EXTREMO=0, Cycles=45)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 26725000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #4 [4x4x1] C[0][0]: esperado=0x00000000 (0), obtido=0x00000001 (1)
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 30615000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=16, IRQ_EN=0, RESTART=0, EXTREMO=0, Cycles=300)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 30615000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #5 [4x4x16] C[0][0]: esperado=0x00002316 (8982), obtido=0x00002317 (8983)
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 37315000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=32, IRQ_EN=1, RESTART=1, EXTREMO=0, Cycles=581)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 37315000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #6 [4x4x32] C[0][0]: esperado=0x000070bc (28860), obtido=0x000070bd (28861)
+UVM_INFO ../verif/uvm/agents/soc_agent/soc_monitor.sv(93) @ 44305000: uvm_test_top.env.agent.mon [MON] Operacao concluida: MatMul(M=4, N=4, K=33, IRQ_EN=0, RESTART=0, EXTREMO=0, Cycles=610)
+UVM_ERROR ../verif/uvm/env/soc_scoreboard.sv(40) @ 44305000: uvm_test_top.env.scoreboard [SCB] Divergencia na op #7 [4x4x33] C[0][0]: esperado=0xfffe477c (-112772), obtido=0xfffe477d (-112771)
+UVM_INFO /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_objection.svh(1271) @ 44325000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+xmsim: *N,COVNSM: (File: ../verif/uvm/env/soc_coverage.sv, Line: 154):(Time: 44325 NS + 44) Sampling of covergroup type "soc_coverage::cg_soc" (../verif/uvm/env/soc_coverage.sv:13), referred in the statement is not enabled. As a result, coverage methods get_coverage(), get_inst_coverage(), get_hitcount(), and get_inst_hitcount() will return 0 coverage.
+xmsim: *N,COVNSM: (File: ../verif/uvm/env/soc_coverage.sv, Line: 154):(Time: 44325 NS + 44) Sampling of covergroup type "soc_coverage::cg_data" (../verif/uvm/env/soc_coverage.sv:106), referred in the statement is not enabled. As a result, coverage methods get_coverage(), get_inst_coverage(), get_hitcount(), and get_inst_hitcount() will return 0 coverage.
+xmsim: *N,COVNSM: (File: ../verif/uvm/env/soc_coverage.sv, Line: 154):(Time: 44325 NS + 44) Sampling of covergroup type "soc_coverage::cg_result" (../verif/uvm/env/soc_coverage.sv:117), referred in the statement is not enabled. As a result, coverage methods get_coverage(), get_inst_coverage(), get_hitcount(), and get_inst_hitcount() will return 0 coverage.
+UVM_INFO ../verif/uvm/env/soc_coverage.sv(154) @ 44325000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=0.00% | cg_data=0.00% | cg_result=0.00%
+UVM_INFO ../verif/uvm/env/soc_coverage.sv(164) @ 44325000: uvm_test_top.env.coverage [COV]   cg_soc: array_size=0.00% k_blocks=0.00% k_boundary=0.00% m_blocks=0.00% n_blocks=0.00% irq_mode=0.00% cross=0.00% restart=0.00% cross_restart=0.00%
+UVM_INFO ../verif/uvm/env/soc_coverage.sv(174) @ 44325000: uvm_test_top.env.coverage [COV]   cg_soc (novos): m_s=0.00% n_s=0.00% forma=0.00% kblk_klen=0.00% mn_blk_s=0.00% kblk_s=0.00% forma_s=0.00% irq_s=0.00% restart_s=0.00%
 =================================================================
  RESUMO SCOREBOARD: Total=7 | Acertos=0 | Divergencias=7
  UVM_ERROR=10 | UVM_FATAL=0
  >>> TEST FAIL <<<
 =================================================================
-UVM_INFO /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_catcher.svh(705) @ 44045000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_catcher.svh(705) @ 44325000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -238,16 +195,16 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_server.svh(851) @ 44045000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_server.svh(851) @ 44325000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :   14
+UVM_INFO :   15
 UVM_WARNING :    0
 UVM_ERROR :   10
 UVM_FATAL :    0
 ** Report counts by id
-[COV]     2
+[COV]     3
 [MON]     7
 [RNTST]     1
 [SCB]    10
@@ -256,7 +213,7 @@ UVM_FATAL :    0
 [UVM/REPORT/CATCHER]     1
 [UVMTOP]     1
 
-Simulation complete via $finish(1) at time 44045 NS + 64
+Simulation complete via $finish(1) at time 44325 NS + 64
 /cadence/XCELIUM2409/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_root.svh:543     $finish;
 xcelium> exit
-TOOL:	xrun(64)	24.09-s013: Exiting on Dec 02, 2026 at 17:17:49 -03  (total: 00:00:12)
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 02, 2026 at 18:23:21 -03  (total: 00:00:08)

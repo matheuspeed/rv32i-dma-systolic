@@ -15,7 +15,7 @@
 #    make uvm-waves    idem, gravando formas de onda e abrindo o SimVision
 #    make waves        reabre o waves.shm existente no SimVision
 #    make uvm-err      injeta uma falha no RTL (deve terminar em TEST FAIL)
-#    make uvm-regress  regressão: dirigido + aleatório (5 seeds) × ARRAY_SIZE 2, 4, 8
+#    make uvm-regress  regressão: dirigido + aleatório (REGRESS_NSEEDS seeds × REGRESS_NTXNS ops) × ARRAY_SIZE 2, 4, 8
 #    make cov-merge    merge da cobertura da regressão no IMC
 #
 #  Simulador padrão: Xcelium (xrun). Para usar o Icarus Verilog:
@@ -113,7 +113,9 @@ UVM_TEST   ?= soc_directed_test
 SEED       ?= 1
 NTXNS      ?=
 NTXNS_ARG   = $(if $(NTXNS),+NTXNS=$(NTXNS))
-REGRESS_SEEDS ?= 1 7 42 123 2026
+REGRESS_NSEEDS ?= 20
+REGRESS_SEEDS  ?= $(shell seq 1 $(REGRESS_NSEEDS))
+REGRESS_NTXNS  ?= 40
 COV        ?= 1
 ifeq ($(COV),1)
 COV_OPTS    = -coverage all -covoverwrite -covtest $(UVM_TEST)_s$(ARRAY_SIZE)_seed$(SEED)
@@ -153,14 +155,19 @@ uvm-err: fw-imem
 	  +define+INJECT_BUG -l uvm_err.log
 
 uvm-regress:
+	rm -f uvm_soc_*_seed*.log
+	rm -rf cov_work/scope/*_seed* cov_work/scope/merged
 	for s in 2 4 8; do \
 	  $(MAKE) uvm ARRAY_SIZE=$$s UVM_TEST=soc_directed_test SEED=1; \
 	done
 	for s in 2 4 8; do for seed in $(REGRESS_SEEDS); do \
-	  $(MAKE) uvm ARRAY_SIZE=$$s UVM_TEST=soc_random_test SEED=$$seed; \
+	  $(MAKE) uvm ARRAY_SIZE=$$s UVM_TEST=soc_random_test SEED=$$seed NTXNS=$(REGRESS_NTXNS); \
 	done; done
 	@echo "=== Resumo da regressao ===" | tee regress_summary.log
 	@grep -H -E "TEST (PASS|FAIL)|Cobertura funcional" uvm_soc_*_seed*.log | tee -a regress_summary.log
+	@echo "Execucoes: $$(ls uvm_soc_*_seed*.log | wc -l) | PASS: $$(grep -l 'TEST PASS' uvm_soc_*_seed*.log | wc -l)" | tee -a regress_summary.log
+	@grep -h "RESUMO SCOREBOARD" uvm_soc_*_seed*.log | sed 's/.*Total=\([0-9]*\).*/\1/' | \
+	  awk '{t += $$1} END {print "Operacoes conferidas pelo scoreboard: " t}' | tee -a regress_summary.log
 
 # Cobertura acumulada da regressão (IMC): combina cov_work/scope/*_seed* e imprime o resumo
 cov-merge:

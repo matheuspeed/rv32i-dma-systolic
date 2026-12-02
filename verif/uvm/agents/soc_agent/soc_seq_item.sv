@@ -4,6 +4,7 @@ class soc_seq_item extends uvm_sequence_item;
     rand int unsigned   K;
     rand bit            irq_en;
     rand bit            restart;      // 1 = firmware escreve START de novo com o DMA ocupado (REG-02)
+    rand bit            modo_extremo; // 1 = A e B só com valores de módulo alto (COV-16)
     rand logic [11:0]   addr_a;
     rand logic [11:0]   addr_b;
     rand logic [11:0]   addr_c;
@@ -32,10 +33,14 @@ class soc_seq_item extends uvm_sequence_item;
         restart dist {0 := 3, 1 := 1};    // ~25% das operações com restart
     }
 
+    constraint c_modo {
+        modo_extremo dist {0 := 3, 1 := 1};   // ~25% das operações com dados extremos
+    }
+
     constraint c_dims {
         M inside {2, 4, 8, 16};
         N inside {2, 4, 8, 16};
-        K inside {[1:36]};
+        K inside {[1:48]};    // até 3 pedaços cheios com BUF_DEPTH = 16
         (M * K) <= 1024;
         (K * N) <= 1024;
         (M * N) <= 256;
@@ -52,12 +57,18 @@ class soc_seq_item extends uvm_sequence_item;
         B.size() == K * N;
     }
 
-    // Favorece fronteiras (-128, 0, 127) para COV-04: ~10% cada.
-    // ':/' divide o peso 70 entre os 254 valores do meio; com ':=' cada um
-    // receberia peso 70 e os extremos praticamente nunca seriam sorteados.
+    // COV-07: ~10% de -128, 0 e 127 cada. ':/' divide o peso 70 entre os 254 valores do
+    // meio; com ':=' cada um receberia peso 70 e os extremos quase nunca sairiam.
+    // COV-16: no modo extremo, só valores de módulo alto, para C passar de 2^17.
     constraint c_data_dist {
-        foreach (A[i]) A[i] dist { -128 := 10, 0 := 10, 127 := 10, [-127:126] :/ 70 };
-        foreach (B[i]) B[i] dist { -128 := 10, 0 := 10, 127 := 10, [-127:126] :/ 70 };
+        foreach (A[i]) {
+            if (modo_extremo) A[i] inside {-128, -127, 127};
+            else              A[i] dist { -128 := 10, 0 := 10, 127 := 10, [-127:126] :/ 70 };
+        }
+        foreach (B[i]) {
+            if (modo_extremo) B[i] inside {-128, -127, 127};
+            else              B[i] dist { -128 := 10, 0 := 10, 127 := 10, [-127:126] :/ 70 };
+        }
     }
 
     `uvm_object_utils_begin(soc_seq_item)
@@ -84,6 +95,7 @@ class soc_seq_item extends uvm_sequence_item;
         `uvm_field_int(irq_w1c, UVM_ALL_ON | UVM_BIN)
         `uvm_field_int(irq_done, UVM_ALL_ON | UVM_BIN)
         `uvm_field_int(poll_count, UVM_ALL_ON | UVM_DEC)
+        `uvm_field_int(modo_extremo, UVM_ALL_ON)
     `uvm_object_utils_end
 
     function new(string name = "soc_seq_item");
@@ -91,7 +103,7 @@ class soc_seq_item extends uvm_sequence_item;
     endfunction
 
     virtual function string convert2string();
-        return $sformatf("MatMul(M=%0d, N=%0d, K=%0d, IRQ_EN=%0b, RESTART=%0b, Cycles=%0d)",
-                 M, N, K, irq_en, restart, latency_cycles);
+        return $sformatf("MatMul(M=%0d, N=%0d, K=%0d, IRQ_EN=%0b, RESTART=%0b, EXTREMO=%0b, Cycles=%0d)",
+                            M, N, K, irq_en, restart, modo_extremo, latency_cycles);
     endfunction
 endclass

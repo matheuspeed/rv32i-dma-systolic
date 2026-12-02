@@ -16,7 +16,10 @@
 #    0x01C = 1 ao terminar (última escrita)
 #
 #  Registradores: x10 = base do DMA, x11 = base da tabela, x7 = valor do CTRL,
-#                 x8 = contador de voltas do polling
+#                 x8 = contador de voltas do polling, x1 (ra) = endereço de retorno
+#
+#  Tipos de instrução usados (COV-10): lui, auipc, jal, jalr, branch, load,
+#  store, op_imm e op_reg (todos os opcodes do RV32I sem fence/system)
 # =============================================================================
 .section .text
 .globl _start
@@ -68,16 +71,14 @@ poll:
 
     # 6. Relatório: copia os 8 registradores 0x08..0x24
     #    (ADDR_A, ADDR_B, ADDR_C, DIM_M, DIM_N, DIM_K, CYCLES, INFO) para 0x02C..0x048
+    #    com a sub-rotina copia_palavras. A chamada é feita com auipc + jalr
+    #    (endereço relativo ao PC), a forma que o RISC-V usa para chamadas distantes.
     addi x12, x10, 8        # origem: primeiro registrador (ADDR_A)
     addi x13, x11, 44       # destino: 0x02C
-    addi x14, x0, 8         # contador
-copy:
-    lw   x5, 0(x12)
-    sw   x5, 0(x13)
-    addi x12, x12, 4
-    addi x13, x13, 4
-    addi x14, x14, -1
-    bne  x14, x0, copy
+    addi x14, x0, 8         # número de palavras
+chamada:
+    auipc x1, %pcrel_hi(copia_palavras)        # x1 = PC + parte alta do deslocamento
+    jalr  x1, %pcrel_lo(chamada)(x1)           # salta; x1 = endereço de retorno
 
     # 7. W1C do DONE (REG-03): escreve 1 no bit 1 do STATUS e confere
     addi x5, x0, 2
@@ -91,3 +92,18 @@ copy:
 
 done:
     jal  x0, done           # laço infinito
+
+# -----------------------------------------------------------------------------
+#  copia_palavras: copia x14 palavras de 32 bits de [x12] para [x13]
+#  Usa x5 (dado) e x15 (passo); retorna com jalr x0, 0(x1) (ret)
+# -----------------------------------------------------------------------------
+copia_palavras:
+    addi x15, x0, 4         # passo de uma palavra
+copia_laco:
+    lw   x5, 0(x12)
+    sw   x5, 0(x13)
+    add  x12, x12, x15      # op_reg: ponteiros avançam somando registradores
+    add  x13, x13, x15
+    addi x14, x14, -1
+    bne  x14, x0, copia_laco
+    jalr x0, 0(x1)          # retorno
