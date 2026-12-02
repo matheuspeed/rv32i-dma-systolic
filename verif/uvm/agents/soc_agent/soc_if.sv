@@ -127,7 +127,7 @@ interface soc_if (input logic clk);
         else `uvm_error("SVA", "AST-06 falhou: acelerador ocupado, irq ou escrita do DMA durante o reset")
 
     // COV-10: Cobertura das instruções executadas pela CPU (CPU-01).
-    // Informativa: peso 0, não entra na meta de 100% (o firmware usa só parte do RV32I).
+     // Informativa: peso 0, não entra na meta de 100% (mede os tipos de instrução que o firmware executa).
     covergroup cg_instr @(posedge clk iff !rst);
         option.per_instance = 1;
         option.weight       = 0;
