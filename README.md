@@ -43,6 +43,9 @@ A implementação dos módulos do acelerador (MAC, skew e malha sistólica) est�
 A implementação do DMA, da memória compartilhada e do wrapper do acelerador (buffers e
 controle da malha) está em **[`docs/dma.md`](docs/dma.md)**.
 
+A integração do sistema (top-level, barramento da CPU, decodificação de endereços e firmware)
+está em **[`docs/top_level.md`](docs/top_level.md)**.
+
 ![Diagrama de blocos](docs/figures/diagrama_blocos.png)
 
 Em resumo: a CPU configura os registradores do DMA e dá a partida; o DMA lê A e B da memória

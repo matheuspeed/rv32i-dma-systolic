@@ -12,6 +12,7 @@ module top_tb;
     localparam int ARRAY_SIZE = `ARRAY_SIZE;
     localparam int DATA_W     = 8;    // elementos de A e B (int8)
     localparam int ACC_W      = 32;   // acumuladores e elementos de C (int32)
+    localparam int BUF_DEPTH  = 16;
 
     logic clk;
     initial begin
@@ -27,7 +28,7 @@ module top_tb;
         .ARRAY_SIZE (ARRAY_SIZE),
         .DATA_W     (DATA_W),
         .ACC_W      (ACC_W),
-        .BUF_DEPTH  (16)
+        .BUF_DEPTH  (BUF_DEPTH)
     ) dut (
         .clk                (clk),
         .rst                (vif.rst),
@@ -47,6 +48,11 @@ module top_tb;
     assign vif.acc_start  = dut.acc_start;
     assign vif.acc_busy   = dut.acc_busy;
     assign vif.acc_done   = dut.acc_done;
+    assign vif.acc_klen   = dut.acc_klen;
+    assign vif.memb_we    = dut.memb_we;
+    assign vif.memb_addr  = dut.memb_addr;
+    assign vif.array_size = ARRAY_SIZE;
+    assign vif.instr      = instr_out;
 
     // Cópias com sinal, só para visualização no SimVision (os fios do RTL são
     // declarados sem sinal, e o SimVision mostraria -1 como 4294967295).
@@ -57,6 +63,7 @@ module top_tb;
     initial begin
         uvm_config_db#(virtual soc_if)::set(null, "uvm_test_top", "vif", vif);
         uvm_config_db#(int unsigned)::set(null, "uvm_test_top", "array_size", ARRAY_SIZE);
+        uvm_config_db#(int unsigned)::set(null, "uvm_test_top", "buf_depth", BUF_DEPTH);
         run_test();
     end
 endmodule

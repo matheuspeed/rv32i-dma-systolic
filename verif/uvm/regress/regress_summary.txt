@@ -1,37 +1,37 @@
 === Resumo da regressao ===
-uvm_soc_directed_test_s2_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 49065000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=80.95% | cg_data=100.00%
+uvm_soc_directed_test_s2_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 53495000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=85.19% | cg_data=100.00%
 uvm_soc_directed_test_s2_seed1.log: >>> TEST PASS <<<
-uvm_soc_directed_test_s4_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 39635000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=80.95% | cg_data=100.00%
+uvm_soc_directed_test_s4_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 44045000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=85.19% | cg_data=100.00%
 uvm_soc_directed_test_s4_seed1.log: >>> TEST PASS <<<
-uvm_soc_directed_test_s8_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 51645000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=65.48% | cg_data=100.00%
+uvm_soc_directed_test_s8_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 56145000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=73.15% | cg_data=100.00%
 uvm_soc_directed_test_s8_seed1.log: >>> TEST PASS <<<
-uvm_soc_random_test_s2_seed123.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 317555000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=73.10% | cg_data=100.00%
+uvm_soc_random_test_s2_seed123.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 327315000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=80.93% | cg_data=100.00%
 uvm_soc_random_test_s2_seed123.log: >>> TEST PASS <<<
-uvm_soc_random_test_s2_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 349065000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=78.33% | cg_data=100.00%
+uvm_soc_random_test_s2_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 358715000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=83.15% | cg_data=100.00%
 uvm_soc_random_test_s2_seed1.log: >>> TEST PASS <<<
-uvm_soc_random_test_s2_seed2026.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 404065000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=74.76% | cg_data=100.00%
+uvm_soc_random_test_s2_seed2026.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 413625000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=81.30% | cg_data=100.00%
 uvm_soc_random_test_s2_seed2026.log: >>> TEST PASS <<<
-uvm_soc_random_test_s2_seed42.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 415885000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=66.43% | cg_data=100.00%
+uvm_soc_random_test_s2_seed42.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 425525000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=73.89% | cg_data=100.00%
 uvm_soc_random_test_s2_seed42.log: >>> TEST PASS <<<
-uvm_soc_random_test_s2_seed7.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 334465000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=79.52% | cg_data=100.00%
+uvm_soc_random_test_s2_seed7.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 344025000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=83.15% | cg_data=100.00%
 uvm_soc_random_test_s2_seed7.log: >>> TEST PASS <<<
-uvm_soc_random_test_s4_seed123.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 425785000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=73.10% | cg_data=100.00%
+uvm_soc_random_test_s4_seed123.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 435405000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=79.07% | cg_data=100.00%
 uvm_soc_random_test_s4_seed123.log: >>> TEST PASS <<<
-uvm_soc_random_test_s4_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 303995000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=78.33% | cg_data=100.00%
+uvm_soc_random_test_s4_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 313575000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=82.22% | cg_data=100.00%
 uvm_soc_random_test_s4_seed1.log: >>> TEST PASS <<<
-uvm_soc_random_test_s4_seed2026.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 295315000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=75.95% | cg_data=100.00%
+uvm_soc_random_test_s4_seed2026.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 304735000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=84.07% | cg_data=100.00%
 uvm_soc_random_test_s4_seed2026.log: >>> TEST PASS <<<
-uvm_soc_random_test_s4_seed42.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 341845000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=75.95% | cg_data=100.00%
+uvm_soc_random_test_s4_seed42.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 351405000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=82.22% | cg_data=100.00%
 uvm_soc_random_test_s4_seed42.log: >>> TEST PASS <<<
-uvm_soc_random_test_s4_seed7.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 249185000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=78.33% | cg_data=100.00%
+uvm_soc_random_test_s4_seed7.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 258545000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=83.15% | cg_data=100.00%
 uvm_soc_random_test_s4_seed7.log: >>> TEST PASS <<<
-uvm_soc_random_test_s8_seed123.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 297945000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=75.48% | cg_data=100.00%
+uvm_soc_random_test_s8_seed123.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 307575000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=80.93% | cg_data=100.00%
 uvm_soc_random_test_s8_seed123.log: >>> TEST PASS <<<
-uvm_soc_random_test_s8_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 259975000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=79.52% | cg_data=100.00%
+uvm_soc_random_test_s8_seed1.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 269585000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=83.15% | cg_data=100.00%
 uvm_soc_random_test_s8_seed1.log: >>> TEST PASS <<<
-uvm_soc_random_test_s8_seed2026.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 324295000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=78.33% | cg_data=100.00%
+uvm_soc_random_test_s8_seed2026.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 333665000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=80.37% | cg_data=100.00%
 uvm_soc_random_test_s8_seed2026.log: >>> TEST PASS <<<
-uvm_soc_random_test_s8_seed42.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 243515000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=77.14% | cg_data=100.00%
+uvm_soc_random_test_s8_seed42.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 253015000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=78.52% | cg_data=100.00%
 uvm_soc_random_test_s8_seed42.log: >>> TEST PASS <<<
-uvm_soc_random_test_s8_seed7.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(82) @ 277565000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=79.52% | cg_data=100.00%
+uvm_soc_random_test_s8_seed7.log:UVM_INFO ../verif/uvm/env/soc_coverage.sv(93) @ 286945000: uvm_test_top.env.coverage [COV] Cobertura funcional: cg_soc=78.52% | cg_data=100.00%
 uvm_soc_random_test_s8_seed7.log: >>> TEST PASS <<<

@@ -16,11 +16,13 @@ class soc_monitor extends uvm_monitor;
     endfunction
 
     virtual task run_phase(uvm_phase phase);
-        logic [11:0] obs_addr_a, obs_addr_b, obs_addr_c;
-        int unsigned obs_m, obs_n, obs_k;
-        bit          obs_irq_en;
-        int unsigned cyc;
-        soc_seq_item tr;
+        logic [11:0]    obs_addr_a, obs_addr_b, obs_addr_c;
+        int unsigned    obs_m, obs_n, obs_k;
+        bit             obs_irq_en;
+        int unsigned    cyc;
+        bit             done_seen;
+        soc_seq_item    tr;
+        logic [31:0]    word;
 
         forever begin
             @(posedge cfg.vif.clk);
@@ -47,14 +49,23 @@ class soc_monitor extends uvm_monitor;
 
                             // mede latência até o término
                             cyc = 0;
+                            done_seen = 0;
                             while (cyc < cfg.timeout_cycles) begin
                                 @(posedge cfg.vif.clk);
                                 cyc++;
-                                if (obs_irq_en && cfg.vif.irq === 1'b1)
+
+                                if (!done_seen && !cfg.vif.dbus_we && cfg.vif.dbus_addr == 32'h0001_0004 &&
+                                    cfg.vif.dbus_rdata[1]) begin
+                                    done_seen         = 1;
+                                    tr.latency_cycles = cyc;
+                                    tr.irq_done       = cfg.vif.irq;
+                                end
+
+                                if (cfg.vif.dbus_we && !cfg.vif.dbus_addr[16] && (cfg.vif.dbus_addr[11:0] == 12'h01C)) begin
+                                    tr.irq_w1c = cfg.vif.irq;
                                     break;
-                                if (!obs_irq_en && cfg.vif.dbus_we && !cfg.vif.dbus_addr[16] &&
-                                    (cfg.vif.dbus_addr[11:0] == 12'h01C))
-                                    break;
+                                end
+
                             end
 
                             tr.M              = obs_m;
@@ -64,12 +75,21 @@ class soc_monitor extends uvm_monitor;
                             tr.addr_a         = obs_addr_a;
                             tr.addr_b         = obs_addr_b;
                             tr.addr_c         = obs_addr_c;
-                            tr.latency_cycles = cyc;
                             tr.array_size_cfg = cfg.array_size;
+                            tr.buf_depth_cfg  = cfg.buf_depth;
+                            tr.poll_count = cfg.vif.read_dmem_word(12'h050);
 
                             tr.C = new[obs_m * obs_n];
                             foreach (tr.C[i]) tr.C[i] = signed'(cfg.vif.read_dmem_word(obs_addr_c + (i[11:0] * 4)));
-
+                            // Relatório gravado pelo firmware (0x020-0x04C)
+                            word              = cfg.vif.read_dmem_word(12'h020);
+                            tr.restart        = word[0];
+                            tr.status_rst     = cfg.vif.read_dmem_word(12'h024);
+                            tr.cycles_rst     = cfg.vif.read_dmem_word(12'h028);
+                            foreach (tr.rb_cfg[i]) tr.rb_cfg[i] = cfg.vif.read_dmem_word(12'h02C + i*4);
+                            tr.cycles_hw      = cfg.vif.read_dmem_word(12'h044);
+                            tr.info           = cfg.vif.read_dmem_word(12'h048);
+                            tr.status_w1c     = cfg.vif.read_dmem_word(12'h04C);
                             `uvm_info("MON", $sformatf("Operacao concluida: %s", tr.convert2string()), UVM_MEDIUM)
                             ap.write(tr);
                         end

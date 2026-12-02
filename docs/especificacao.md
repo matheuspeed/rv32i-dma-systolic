@@ -30,7 +30,8 @@ A CPU configura os registradores do DMA e dispara a operação. A partir daí, o
 
 | Faixa de endereços | Região |
 |---|---|
-| `0x0000_0000 – 0x0000_03FF` | Dados gerais da CPU |
+| `0x0000_0000 – 0x0000_001F` | Tabela de parâmetros do firmware (ver [`top_level.md`](top_level.md#tabela-de-parâmetros)) |
+| `0x0000_0020 – 0x0000_03FF` | Dados gerais da CPU |
 | `0x0000_0400 – 0x0000_07FF` | Matriz A (posição padrão dos testes) |
 | `0x0000_0800 – 0x0000_0BFF` | Matriz B (posição padrão dos testes) |
 | `0x0000_0C00 – 0x0000_0FFF` | Matriz C (posição padrão dos testes) |
@@ -127,13 +128,15 @@ L = leitura, E = escrita, E1C = escrever 1 para limpar. Acesso somente por palav
 
 A CPU apenas configura e dispara; as etapas 3 a 5 ocorrem de forma 100% autônoma pelo DMA.
 
-1. **Configuração:** CPU grava ADDR_A/B/C e dimensões M, N, K via instruções sw.
+1. **Configuração:** o firmware lê os parâmetros da tabela em `0x000–0x018` e grava ADDR_A/B/C e as dimensões M, N, K via instruções `sw`.
 2. **Disparo:** CPU faz CTRL.START = 1 (STATUS.BUSY vira 1).
 3. **Carga:** DMA lê blocos de A e B da memória (Porta B) para os buffers do acelerador.
 4. **Processamento:** DMA aciona acc_start (acc_clear na 1ª passagem); a malha processa e sinaliza com acc_done. (Passos 3 e 4 repetem por bloco de K).
 5. **Gravação:** DMA lê acumuladores (S^2) e grava o bloco de C na memória. (Retorna ao passo 3 até concluir C).
 6. **Conclusão:** BUSY = 0, DONE = 1, registrador CYCLES é atualizado e o pino irq é acionado (se IRQ_EN = 1).
-7. **Retomada:** CPU detecta DONE = 1 por polling, limpa o bit e encerra a espera.
+7. **Retomada:** a CPU detecta DONE = 1 por polling (com IRQ_EN em 0 ou 1: a CPU não tem suporte a interrupções, e o `irq` é uma saída do sistema) e escreve 1 em `0x01C`. O firmware não limpa o DONE; a operação seguinte começa após um reset.
+
+O firmware e a integração estão em [`top_level.md`](top_level.md).
 
 ## Tiling
 

@@ -13,7 +13,8 @@ memória de dados dual-port de 4 KB, controlador de DMA e acelerador com malha s
 `ARRAY_SIZE × ARRAY_SIZE`. Os únicos pinos funcionais são `clk`, `rst` e `irq`. A CPU executa o
 firmware ([`sw/firmware/firmware.s`](../../sw/firmware/firmware.s)), que lê os parâmetros da
 operação numa tabela em memória, programa os registradores do DMA, dispara a operação e espera o
-fim (por polling do STATUS ou pelo pino `irq`). O DMA move A e B para o acelerador, acumula os
+fim por polling do bit DONE do STATUS (a CPU não tem suporte a interrupções; o pino `irq` é
+observado pelo testbench). O DMA move A e B para o acelerador, acumula os
 blocos de C e grava o resultado na memória de dados.
 
 ## Como o estímulo chega ao DUT
@@ -32,8 +33,8 @@ blocos de C e grava o resultado na memória de dados.
   | `0x00C` | M |
   | `0x010` | N |
   | `0x014` | K |
-  | `0x018` | IRQ_EN (0 = polling, 1 = interrupção) |
-  | `0x01C` | escrito com 1 pelo firmware ao terminar (usado no modo polling) |
+  | `0x018` | IRQ_EN (0: testbench detecta o fim pela escrita em `0x01C`; 1: pela subida do `irq`) |
+  | `0x01C` | escrito com 1 pelo firmware ao terminar |
 
 - **Monitor passivo.** Observa o barramento interno da CPU (`dbus_*`) para saber o que o firmware
   configurou. Quando vê o START, lê A e B da memória (antes de o DMA trabalhar); no fim da

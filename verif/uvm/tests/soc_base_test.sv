@@ -15,7 +15,11 @@ class soc_base_test extends uvm_test;
         if (!uvm_config_db#(virtual soc_if)::get(this, "", "vif", cfg.vif))
             `uvm_fatal("NOVIF", "virtual soc_if nao encontrado no uvm_config_db")
 
-        void'(uvm_config_db#(int unsigned)::get(this, "", "array_size", cfg.array_size));
+        if (!uvm_config_db#(int unsigned)::get(this, "", "array_size", cfg.array_size))
+            `uvm_warning("NOCFG", "array_size nao encontrado no config_db; usando o padrao 4")
+        if (!uvm_config_db#(int unsigned)::get(this, "", "buf_depth", cfg.buf_depth))
+            `uvm_warning("NOCFG", "buf_depth nao encontrado no config_db; usando o padrao 16")
+
         cfg.is_active = UVM_ACTIVE;
 
         uvm_config_db#(soc_config)::set(this, "env.agent*", "cfg", cfg);

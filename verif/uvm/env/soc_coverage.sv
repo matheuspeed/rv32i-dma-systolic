@@ -14,13 +14,13 @@ class soc_coverage extends uvm_subscriber #(soc_seq_item);
             bins s4 = {4};
             bins s8 = {8};
         }
-        // COV-02: Blocos de K (BUF_DEPTH = 16): número de passagens por bloco de C
-        cp_k_blocks: coverpoint ((tr.K + 15) / 16) {
+        // COV-02: Blocos de K: número de passagens por bloco de C (K / BUF_DEPTH, arredondado para cima)
+        cp_k_blocks: coverpoint ((tr.K + tr.buf_depth_cfg - 1) / tr.buf_depth_cfg) iff (tr.buf_depth_cfg != 0) {
             bins one_blk  = {1};
             bins two_blks = {2};
             bins gt_two   = {[3:$]};
         }
-        // COV-02b: Fronteiras do tiling em K (plano de verificação, seção 6.2):
+        // COV-03: Fronteiras do tiling em K (plano de verificação, seção 6.2):
         // pedaço mínimo, buffer exatamente cheio e um elemento além do buffer,
         // onde o último pedaço tem klen = 1.
         cp_k_boundary: coverpoint tr.K {
@@ -30,7 +30,7 @@ class soc_coverage extends uvm_subscriber #(soc_seq_item);
             bins k32 = {32};   // dois pedaços cheios
             bins k33 = {33};   // terceiro pedaço com klen = 1
         }
-        // COV-03: Dimensões M e N medidas em blocos de ARRAY_SIZE (laços ti e tj do DMA).
+        // COV-04: Dimensões M e N medidas em blocos de ARRAY_SIZE (laços ti e tj do DMA).
         // Em blocos, todos os bins são alcançáveis em qualquer configuração; em valores
         // absolutos, M = 2 ou 4 seriam impossíveis com ARRAY_SIZE = 8.
         cp_m_blocks: coverpoint (tr.M / tr.array_size_cfg) iff (tr.array_size_cfg != 0) {
@@ -46,11 +46,20 @@ class soc_coverage extends uvm_subscriber #(soc_seq_item);
             bins polling = {1'b0};
             bins irq     = {1'b1};
         }
-        // Cross obrigatório (Seção 7.2 do PDF): blocos de C em M x passagens em K x término
+        // COV-06: cross blocos em M × passagens em K × término (Seção 7.2 do enunciado)
         cx_blocks_k_irq: cross cp_m_blocks, cp_k_blocks, cp_irq_mode;
+
+        // COV-08: START repetido durante BUSY (REG-02)
+        cp_restart: coverpoint tr.restart {
+            bins sem_restart = {1'b0};
+            bins com_restart = {1'b1};
+        }
+
+        // COV-09: restart exercitado nos dois modos de término
+        cx_restart_irq: cross cp_restart, cp_irq_mode;
     endgroup
 
-    // COV-04: Valores extremos
+    // COV-07: Valores extremos
     covergroup cg_data;
         option.per_instance = 1;
         cp_val: coverpoint sample_val {
@@ -60,6 +69,8 @@ class soc_coverage extends uvm_subscriber #(soc_seq_item);
             bins others  = default;
         }
     endgroup
+
+    
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -80,13 +91,15 @@ class soc_coverage extends uvm_subscriber #(soc_seq_item);
         super.report_phase(phase);
         `uvm_info("COV", $sformatf("Cobertura funcional: cg_soc=%.2f%% | cg_data=%.2f%%",
                                    cg_soc.get_inst_coverage(), cg_data.get_inst_coverage()), UVM_NONE)
-        `uvm_info("COV", $sformatf("  cg_soc: array_size=%.2f%% k_blocks=%.2f%% k_boundary=%.2f%% m_blocks=%.2f%% n_blocks=%.2f%% irq_mode=%.2f%% cross=%.2f%%",
+        `uvm_info("COV", $sformatf("  cg_soc: array_size=%.2f%% k_blocks=%.2f%% k_boundary=%.2f%% m_blocks=%.2f%% n_blocks=%.2f%% irq_mode=%.2f%% cross=%.2f%% restart=%.2f%% cross_restart=%.2f%%",
                                    cg_soc.cp_array_size.get_inst_coverage(),
                                    cg_soc.cp_k_blocks.get_inst_coverage(),
                                    cg_soc.cp_k_boundary.get_inst_coverage(),
                                    cg_soc.cp_m_blocks.get_inst_coverage(),
                                    cg_soc.cp_n_blocks.get_inst_coverage(),
                                    cg_soc.cp_irq_mode.get_inst_coverage(),
-                                   cg_soc.cx_blocks_k_irq.get_inst_coverage()), UVM_NONE)
+                                   cg_soc.cx_blocks_k_irq.get_inst_coverage(),
+                                   cg_soc.cp_restart.get_inst_coverage(),
+                                   cg_soc.cx_restart_irq.get_inst_coverage()), UVM_NONE)
     endfunction
 endclass

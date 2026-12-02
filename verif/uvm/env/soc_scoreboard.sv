@@ -17,6 +17,7 @@ class soc_scoreboard extends uvm_scoreboard;
     virtual task run_phase(uvm_phase phase);
         soc_seq_item obs, exp;
         bit          mismatch;
+        string       nomes_cfg[6] = '{"ADDR_A", "ADDR_B", "ADDR_C", "DIM_M", "DIM_N", "DIM_K"};
 
         forever begin
             obs_fifo.get(obs);
@@ -43,6 +44,25 @@ class soc_scoreboard extends uvm_scoreboard;
                 end
             end
 
+            // Relatório do firmware
+            check_field("STATUS apos reset (RST-01)", obs.status_rst, exp.status_rst, mismatch);
+            check_field("CYCLES apos reset (RST-01)", obs.cycles_rst, exp.cycles_rst, mismatch);
+            foreach (exp.rb_cfg[i])
+                check_field({"leitura de ", nomes_cfg[i], " (REG-01)"}, obs.rb_cfg[i], exp.rb_cfg[i], mismatch);
+            check_field("INFO (REG-01)", obs.info, exp.info, mismatch);
+            check_field("CYCLES (REG-04/REG-02)", obs.cycles_hw, exp.cycles_hw, mismatch);
+            check_field("STATUS apos W1C (REG-03)", obs.status_w1c, exp.status_w1c, mismatch);
+            check_field("irq no DONE (REG-03)", obs.irq_done, exp.irq_done, mismatch);
+            check_field("irq apos W1C (REG-03)", obs.irq_w1c, exp.irq_w1c, mismatch);
+
+            // Contador do polling (MEM-01, AST-03): sem valor exato esperado,
+            // só precisa mostrar que a CPU escreveu na memória durante a operação
+            if (obs.poll_count === 0 || $isunknown(obs.poll_count)) begin
+                `uvm_error("SCB", $sformatf("op #%0d: contador do polling = %0d (a CPU nao escreveu durante a operacao)",
+                                            total_ops, obs.poll_count))
+                mismatch = 1;
+            end
+            
             if (mismatch) begin
                 failed_ops++;
             end else begin
@@ -57,6 +77,15 @@ class soc_scoreboard extends uvm_scoreboard;
         if (!obs_fifo.is_empty() || !exp_fifo.is_empty())
             `uvm_error("SCB", $sformatf("Operacoes pendentes sem comparacao! obs=%0d exp=%0d",
                                         obs_fifo.used(), exp_fifo.used()))
+    endfunction
+
+    function void check_field(string nome, logic [31:0] obtido, logic [31:0] esperado,
+                              ref bit mismatch);
+        if (obtido !== esperado) begin
+            `uvm_error("SCB", $sformatf("op #%0d: %s esperado=0x%0h, obtido=0x%0h",
+                                        total_ops, nome, esperado, obtido))
+            mismatch = 1;
+        end
     endfunction
 
     virtual function void report_phase(uvm_phase phase);
