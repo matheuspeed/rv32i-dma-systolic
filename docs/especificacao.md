@@ -24,14 +24,14 @@ A CPU configura os registradores do DMA e dispara a operação. A partir daí, o
 | Formato dos dados | Operandos int8, acumulador de 32 bits — sem overflow para K < 2¹⁷, pois \|produto\| ≤ 2¹⁴ | 4 elementos por acesso à memória (contra 1 com int32); acumulador de 32 bits sem overflow |
 | Tipo de malha | *Output-stationary*: cada MAC acumula um elemento de C | Permite K maior que o buffer sem guardar somas parciais fora da malha, o que simplifica o DMA |
 | Sinalização de término | Bit DONE do STATUS (lido pela CPU em laço) e pino `irq` — a ISA implementada (RV32I sem Zicsr) não trata interrupções | Cumpre os requisitos do projeto sem alterar a arquitetura interna da CPU |
-| Dimensões suportadas | M, N e K múltiplos de 8 (válido para as três configurações) | Garante tiling exato (2x2, 4x4, 8x8), alinhamento de memória e DMA sem zero-padding |
+| Dimensões suportadas | M e N múltiplos de ARRAY_SIZE; K qualquer a partir de 1 | M e N múltiplos de S garantem blocos de C completos, sem zero-padding no DMA; em K, o último pedaço pode ser menor que o buffer (klen de 1 a BUF_DEPTH) |
 
 ## Mapa de memória
 
 | Faixa de endereços | Região |
 |---|---|
-| `0x0000_0000 – 0x0000_001F` | Tabela de parâmetros do firmware (ver [`top_level.md`](top_level.md#tabela-de-parâmetros)) |
-| `0x0000_0020 – 0x0000_03FF` | Dados gerais da CPU |
+| `0x0000_0000 – 0x0000_0053` | Tabela de parâmetros e relatório do firmware (ver [`top_level.md`](top_level.md#tabela-de-parâmetros-e-relatório)) |
+| `0x0000_0054 – 0x0000_03FF` | Dados gerais da CPU |
 | `0x0000_0400 – 0x0000_07FF` | Matriz A (posição padrão dos testes) |
 | `0x0000_0800 – 0x0000_0BFF` | Matriz B (posição padrão dos testes) |
 | `0x0000_0C00 – 0x0000_0FFF` | Matriz C (posição padrão dos testes) |
@@ -128,13 +128,13 @@ L = leitura, E = escrita, E1C = escrever 1 para limpar. Acesso somente por palav
 
 A CPU apenas configura e dispara; as etapas 3 a 5 ocorrem de forma 100% autônoma pelo DMA.
 
-1. **Configuração:** o firmware lê os parâmetros da tabela em `0x000–0x018` e grava ADDR_A/B/C e as dimensões M, N, K via instruções `sw`.
+1. **Configuração:** o firmware lê os parâmetros da tabela em `0x000–0x018` e grava ADDR_A/B/C e as dimensões M, N, K via instruções `sw`. Antes, grava no relatório o STATUS e o CYCLES lidos logo após o reset.
 2. **Disparo:** CPU faz CTRL.START = 1 (STATUS.BUSY vira 1).
 3. **Carga:** DMA lê blocos de A e B da memória (Porta B) para os buffers do acelerador.
 4. **Processamento:** DMA aciona acc_start (acc_clear na 1ª passagem); a malha processa e sinaliza com acc_done. (Passos 3 e 4 repetem por bloco de K).
 5. **Gravação:** DMA lê acumuladores (S^2) e grava o bloco de C na memória. (Retorna ao passo 3 até concluir C).
 6. **Conclusão:** BUSY = 0, DONE = 1, registrador CYCLES é atualizado e o pino irq é acionado (se IRQ_EN = 1).
-7. **Retomada:** a CPU detecta DONE = 1 por polling (com IRQ_EN em 0 ou 1: a CPU não tem suporte a interrupções, e o `irq` é uma saída do sistema) e escreve 1 em `0x01C`. O firmware não limpa o DONE; a operação seguinte começa após um reset.
+7. **Retomada:** a CPU detecta DONE = 1 por polling (com IRQ_EN em 0 ou 1: a CPU não tem suporte a interrupções, e o `irq` é uma saída do sistema), copia os registradores para o relatório, limpa o DONE com a escrita W1C no STATUS (o `irq` volta a 0) e escreve 1 em `0x01C`. No ambiente de verificação, cada operação começa com um reset.
 
 O firmware e a integração estão em [`top_level.md`](top_level.md).
 
