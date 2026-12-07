@@ -183,7 +183,7 @@ na mesma pasta do `.asm`.
 | Parcial 1 | 01/11/2026 | Repositório, diagrama de blocos, mapa de memória, interfaces, golden model | ✅ |
 | Parcial 2 | 14/11/2026 | RTL do MAC e da malha sistólica + testbench unitário (2×2 e 4×4) | ✅ |
 | Parcial 3 | 22/11/2026 | RTL do DMA e da memória compartilhada + testbench sem CPU | ✅ |
-| Parcial 4 | 13/12/2026 | Top-level, firmware e verificação UVM | ⏳ |
+| Parcial 4 | 13/12/2026 | Top-level, firmware e verificação UVM | ✅ |
 | Final | 18–19/12/2026 | Síntese de 3 configurações, relatório técnico e apresentação | ⏳ |
 
 ## Equipe

@@ -50,6 +50,11 @@ A e B para o acelerador, acumula os blocos de C e grava o resultado na memória 
   do acumulador do hardware) e os valores esperados do relatório: registradores iguais ao
   configurado, INFO, CYCLES pelo modelo de desempenho do DMA, STATUS zerado após o reset e após o
   W1C, e `irq = IRQ_EN` no DONE.
+  O `soc_ref_model` implementa em SystemVerilog o mesmo cálculo do golden model em Python
+  ([`model/matmul_tiled.py`](../../model/matmul_tiled.py)), usado para gerar os vetores dos testes
+  de bloco: produto int8 × int8 acumulado em int32 com sinal. Ele foi reescrito em SystemVerilog
+  para calcular o resultado esperado dentro da simulação, operação a operação, a partir dos dados
+  observados pelo monitor, inclusive nas operações aleatórias, sem vetores gerados antes.
 
 ## Estrutura
 
