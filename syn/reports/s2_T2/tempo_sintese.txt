@@ -1,0 +1,6 @@
+PERIOD:        2 ns
+ARRAY_SIZE:    2
+syn_generic:   168 s
+syn_map:       341 s
+syn_opt:       76 s
+total:         585 s

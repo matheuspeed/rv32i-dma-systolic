@@ -21,6 +21,8 @@ genus.cmd*
 genus.log*
 fv/
 syn/work/
+# Biblioteca licenciada (gsclib045): fica só local, não vai para o GitHub
+syn/lib/
 
 # Logs em geral
 *.log
@@ -34,3 +36,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 *.swp
+
+syn/reports/*/design.db
+!syn/reports/*/genus.log

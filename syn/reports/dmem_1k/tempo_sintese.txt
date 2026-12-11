@@ -1,0 +1,5 @@
+memoria:     1 KB
+syn_generic: 1595 s
+syn_map:     1554 s
+syn_opt:     46 s
+total:       3195 s
