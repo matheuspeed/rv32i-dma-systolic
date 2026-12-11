@@ -3,19 +3,19 @@ Copyright 2026 Cadence Design Systems, Inc. All rights reserved worldwide.
 Cadence and the Cadence logo are registered trademarks and Genus is a trademark
 of Cadence Design Systems, Inc. in the United States and other countries.
 
-[18:54:36.226777] Configured Lic search path (25.01-s002): 5280@ip-10-0-0-94.ap-south-1.compute.internal
+[14:11:19.226697] Configured Lic search path (25.01-s002): 5280@ip-10-0-0-94.ap-south-1.compute.internal
 
 Version: 25.13-s071_1, built Mon Mar 09 06:44:48 PDT 2026
 Options: -execute {set ARRAY_SIZE 4; set PERIOD 10} -files ../scripts/genus_script.tcl -log genus_s4_T10.log 
-Date:    Thu Dec 10 18:54:36 2026
-Host:    cademics-cepedi (x86_64 w/Linux 6.18.58.1-microsoft-standard-WSL2) (8cores*16cpus*1physical cpu*AMD Ryzen 7 5800X3D 8-Core Processor 512KB) (8091516KB)
-PID:     16529
+Date:    Fri Dec 11 14:11:19 2026
+Host:    cademics-cepedi (x86_64 w/Linux 6.18.58.1-microsoft-standard-WSL2) (8cores*16cpus*1physical cpu*AMD Ryzen 7 5800X3D 8-Core Processor 512KB) (8091528KB)
+PID:     255
 OS:      Rocky Linux 9.7 (Blue Onyx)
 
 Checking out license: Genus_Synthesis
-[18:54:40.050170] Periodic Lic check successful
-[18:54:40.050178] Feature usage summary:
-[18:54:40.050179] Genus_Synthesis  
+[14:11:23.289426] Periodic Lic check successful
+[14:11:23.289435] Feature usage summary:
+[14:11:23.289435] Genus_Synthesis  
 License checkout complete (4 seconds elapsed).
 
 
@@ -27,7 +27,7 @@ License checkout complete (4 seconds elapsed).
 Finished executable startup (11 seconds elapsed).
 
 Loading tool scripts...
-Finished loading tool scripts (10 seconds elapsed).
+Finished loading tool scripts (11 seconds elapsed).
 
 #@ Processing -execute option
 @genus:root: 1> set ARRAY_SIZE 4; set PERIOD 10
@@ -107,7 +107,7 @@ Stage: post_elab
 Starting optimize datapath shifters [v1.0] (stage: post_elab, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed optimize datapath shifters (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.001s)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting basic netlist cleanup [v1.0] (stage: post_elab, startdef: syn_top_ARRAY_SIZE4, recur: true)
@@ -166,7 +166,7 @@ stamp 'PBS_Generic-Start' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -182,7 +182,7 @@ Found 0 unmapped ChipWare ICG instances
 Mapped 0 of 0 ChipWare ICG instances
 ##Generic Timing Info: typical gate delay  132.7 ps   std_slew:   15.8 ps   std_load:  0.6 fF  for library domain _default_
 Starting mux data reorder optimization [v1.0] (stage: pre_to_gen_setup, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.002s)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.001s)
 
 Stage: pre_to_gen_setup
 -----------------------------------------------------
@@ -192,7 +192,7 @@ Stage: pre_to_gen_setup
 -----------------------------------------------------
 Running DP early constant propagation (netlist syn_top)...
 Running DP early redundancy removal
-Completed DP early redundancy removal on syn_top_ARRAY_SIZE4 (runtime = 0.1s)
+Completed DP early redundancy removal on syn_top_ARRAY_SIZE4 (runtime = 0.0s)
 Multi-threaded constant propagation [4|0] ...
 Info    : Replacing the synchronous part of an always feeding back flip-flop with a logic constant. [GLO-45]
         : The instance is 'u_cpu/regfile_inst/mem_reg[0][31]'. The constant is '0'.
@@ -318,7 +318,7 @@ Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
         : The instance is 'u_dma/k0_reg[3]'.
 Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
         : The instance is 'u_dma/ti_reg[1]'.
-...done running DP early constant propagation (3 seconds CPU time, 3 seconds wall time, netlist syn_top).
+...done running DP early constant propagation (2 seconds CPU time, 3 seconds wall time, netlist syn_top).
 Info    : Deleting instances not driving any primary outputs. [GLO-34]
         : Deleting 40 sequential instances.
         : Optimizations such as constant propagation or redundancy removal could change the connections so a hierarchical instance does not drive any primary outputs anymore. To see the list of deleted hierarchical instances, set the 'information_level' attribute to 2 or above. If the message is truncated set the message attribute 'truncate' to false to see the complete list. To prevent this optimization, set the 'delete_unloaded_insts' root/subdesign attribute to 'false' or 'preserve' instance attribute to 'true'.
@@ -369,11 +369,11 @@ Begin SDR optimization IMPL_BASED_region
 No special hier is found 
 End SDR optimization IMPL_BASED_region 
 Starting timing based select reordering [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.672s)
+Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.720s)
 Starting recase case-box optimization [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed recase case-box optimization (accepts: 0, rejects: 0, runtime: 0.045s)
+Completed recase case-box optimization (accepts: 0, rejects: 0, runtime: 0.048s)
 Starting infer macro optimization [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed infer macro optimization (accepts: 0, rejects: 23, runtime: 0.036s)
+Completed infer macro optimization (accepts: 0, rejects: 23, runtime: 0.039s)
 Starting decode mux sandwich optimization [v2.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed decode mux sandwich optimization (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting decode mux optimization [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
@@ -387,21 +387,21 @@ Completed mux input consolidation (accepts: 0, rejects: 0, runtime: 0.002s)
 Starting constant-data mux optimization [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed constant-data mux optimization (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting chain-to-tree inequality transform [v2.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed chain-to-tree inequality transform (accepts: 0, rejects: 0, runtime: 0.038s)
+Completed chain-to-tree inequality transform (accepts: 0, rejects: 0, runtime: 0.040s)
 Starting reconvergence optimization [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed reconvergence optimization (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting logic restructure optimization [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed logic restructure optimization (accepts: 0, rejects: 0, runtime: 0.005s)
+Completed logic restructure optimization (accepts: 0, rejects: 0, runtime: 0.006s)
 Starting identity transform [v3.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed identity transform (accepts: 0, rejects: 0, runtime: 0.002s)
+Completed identity transform (accepts: 0, rejects: 0, runtime: 0.004s)
 Starting reduce operator chain [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed reduce operator chain (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting common data mux cascade opt [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed common data mux cascade opt (accepts: 0, rejects: 0, runtime: 0.000s)
+Completed common data mux cascade opt (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting mux input consolidation [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed mux input consolidation (accepts: 0, rejects: 0, runtime: 0.001s)
+Completed mux input consolidation (accepts: 0, rejects: 0, runtime: 0.002s)
 Starting optimize datapath elements [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed optimize datapath elements (accepts: 0, rejects: 0, runtime: 0.001s)
+Completed optimize datapath elements (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting datapath recasting [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed datapath recasting (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting word-level redundancy removal [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
@@ -441,11 +441,11 @@ Word-level redundancy removal for def regfile (round= 0, cands= 17, i/o= 18/17)
 Word-level redundancy removal for def regfile (round= 1, cands= 17, i/o= 18/17)
 Word-level redundancy removal for def dma_ARRAY_SIZE4_BUF_DEPTH16_ACC_W32_DATA_W8 (round= 0, cands= 49, i/o= 53/33)
 Word-level redundancy removal for def dma_ARRAY_SIZE4_BUF_DEPTH16_ACC_W32_DATA_W8 (round= 1, cands= 49, i/o= 53/33)
-Completed word-level redundancy removal (accepts: 0, rejects: 0, runtime: 1.475s)
+Completed word-level redundancy removal (accepts: 0, rejects: 0, runtime: 1.476s)
 Starting clip mux common data inputs [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting clip the non-user hierarchies [v2.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting basic netlist cleanup [v1.0] (stage: pre_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed basic netlist cleanup (accepts: 0, rejects: 0, runtime: 0.001s)
 
@@ -453,7 +453,7 @@ Stage: pre_rtlopt
 -----------------------------------------------------------------
 | Transform                   | Accepts | Rejects | Runtime (s) | 
 -----------------------------------------------------------------
-| hlo_timing_reorder          |       0 |       0 |        0.67 | 
+| hlo_timing_reorder          |       0 |       0 |        0.72 | 
 | hlo_recase_casebox          |       0 |       0 |        0.05 | 
 | hlo_infer_macro             |       0 |      23 |        0.04 | 
 | hlo_decode_mux_sandwich     |       0 |       0 |        0.00 | 
@@ -464,7 +464,7 @@ Stage: pre_rtlopt
 | hlo_constant_mux_opt        |       0 |       0 |        0.00 | 
 | hlo_inequality_transform    |       0 |       0 |        0.04 | 
 | hlo_reconv_opt              |       0 |       0 |        0.00 | 
-| hlo_restructure             |       0 |       0 |        0.00 | 
+| hlo_restructure             |       0 |       0 |        0.01 | 
 | hlo_identity_transform      |       0 |       0 |        0.00 | 
 | hlo_reduce_operator_chain   |       0 |       0 |        0.00 | 
 | hlo_mux_cascade_opt         |       0 |       0 |        0.00 | 
@@ -4736,22 +4736,22 @@ Bit-level redundancy removal for def regfile (round= 0, cands= 7, i/o= 8/7)
 Bit-level redundancy removal for def regfile (round= 1, cands= 7, i/o= 8/7)
 Bit-level redundancy removal for def dma_ARRAY_SIZE4_BUF_DEPTH16_ACC_W32_DATA_W8 (round= 0, cands= 28, i/o= 54/24)
 Bit-level redundancy removal for def dma_ARRAY_SIZE4_BUF_DEPTH16_ACC_W32_DATA_W8 (round= 1, cands= 28, i/o= 54/24)
-Completed bit-level redundancy removal (accepts: 0, rejects: 0, runtime: 1.183s)
+Completed bit-level redundancy removal (accepts: 0, rejects: 0, runtime: 1.277s)
 Starting logic reduction [v1.0] (stage: post_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed logic reduction (accepts: 0, rejects: 0, runtime: 0.001s)
+Completed logic reduction (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting mux data reorder optimization [v1.0] (stage: post_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting timing based select reordering [v1.0] (stage: post_rtlopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.454s)
+Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.479s)
 
 Stage: post_rtlopt
 ----------------------------------------------------------------
 | Transform                  | Accepts | Rejects | Runtime (s) | 
 ----------------------------------------------------------------
-| hlo_redundancy_removal_bit |       0 |       0 |        1.18 | 
+| hlo_redundancy_removal_bit |       0 |       0 |        1.28 | 
 | hlo_logic_reduction        |       0 |       0 |        0.00 | 
 | hlo_mux_reorder            |       0 |       0 |        0.00 | 
-| hlo_timing_reorder         |       0 |       0 |        0.45 | 
+| hlo_timing_reorder         |       0 |       0 |        0.48 | 
 ----------------------------------------------------------------
 Running post blast mux optimization. Please follow up with Cadence support if runtime issues are seen with this optimization.
 Running post blast mux optimization. Please follow up with Cadence support if runtime issues are seen with this optimization.
@@ -4768,16 +4768,16 @@ Running post blast mux optimization. Please follow up with Cadence support if ru
 Starting mux speculation [v1.0] (stage: post_muxopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
 Starting speculation optimization
 Completed speculation optimization (accepts:0)
-Completed mux speculation (accepts: 0, rejects: 0, runtime: 0.540s)
+Completed mux speculation (accepts: 0, rejects: 0, runtime: 0.513s)
 Starting timing based select reordering [v1.0] (stage: post_muxopt, startdef: syn_top_ARRAY_SIZE4, recur: true)
-Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.473s)
+Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.483s)
 
 Stage: post_muxopt
 --------------------------------------------------------
 | Transform          | Accepts | Rejects | Runtime (s) | 
 --------------------------------------------------------
-| hlo_speculation    |       0 |       0 |        0.54 | 
-| hlo_timing_reorder |       0 |       0 |        0.47 | 
+| hlo_speculation    |       0 |       0 |        0.51 | 
+| hlo_timing_reorder |       0 |       0 |        0.48 | 
 --------------------------------------------------------
 ==================================
 Stage : to_generic 
@@ -4904,51 +4904,51 @@ Info    : Attempting to launch a super-threading server. [ST-120]
         : Attempting to Launch server 1 of 8.
         : The tool is entering super-threading mode and is launching a CPU server process.  This is enabled by the root attribute 'super_thread_servers' or 'auto_super_thread'.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_0' is forked process '17120' on this host.
+        : The server 'localhost_1_0' is forked process '807' on this host.
         : The tool is entering super-threading mode and has established a connection with a CPU server process.  This is enabled by the root attributes 'super_thread_servers' or 'auto_super_thread'.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_1' is forked process '17122' on this host.
+        : The server 'localhost_1_1' is forked process '809' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_2' is forked process '17124' on this host.
+        : The server 'localhost_1_2' is forked process '811' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_3' is forked process '17126' on this host.
+        : The server 'localhost_1_3' is forked process '813' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_4' is forked process '17128' on this host.
+        : The server 'localhost_1_4' is forked process '815' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_5' is forked process '17130' on this host.
+        : The server 'localhost_1_5' is forked process '817' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_6' is forked process '17132' on this host.
+        : The server 'localhost_1_6' is forked process '819' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_1_7' is forked process '17134' on this host.
+        : The server 'localhost_1_7' is forked process '821' on this host.
 Multi-threaded Virtual Mapping    (8 threads per ST process, 8 of 16 CPUs usable)
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_16_group_544 csa_tree_ADD_TC_OP_11_group_543 csa_tree_ADD_TC_OP_21_group_545 sub_signed imem add_signed
-          Sending 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_1_7'.
-          Sending 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_1_1'...
-            Sent 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_1_1'.
-          Sending 'sub_signed' to server 'localhost_1_6'...
-            Sent 'sub_signed' to server 'localhost_1_6'.
-          Sending 'imem' to server 'localhost_1_5'...
-            Sent 'imem' to server 'localhost_1_5'.
-          Sending 'add_signed' to server 'localhost_1_3'...
-            Sent 'add_signed' to server 'localhost_1_3'.
-          Received 'add_signed' from server 'localhost_1_3'. (462 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_21_group_545' from server 'localhost_1_1'. (552 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_16_group_544' from server 'localhost_1_4'. (741 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_1_4'.
+          Sending 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_1_7'...
+            Sent 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_1_7'.
+          Sending 'sub_signed' to server 'localhost_1_1'...
+            Sent 'sub_signed' to server 'localhost_1_1'.
+          Sending 'imem' to server 'localhost_1_0'...
+            Sent 'imem' to server 'localhost_1_0'.
+          Sending 'add_signed' to server 'localhost_1_5'...
+            Sent 'add_signed' to server 'localhost_1_5'.
+          Received 'add_signed' from server 'localhost_1_5'. (455 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_21_group_545' from server 'localhost_1_7'. (554 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_11_group_543' from server 'localhost_1_4'. (747 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_16_group_544' from server 'localhost_1_6'. (817 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_16_group_544
-          Received 'csa_tree_ADD_TC_OP_11_group_543' from server 'localhost_1_7'. (767 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_11_group_543
 Normal Structuring mode def=csa_tree_ADD_TC_OP_21_group_545
-          Received 'sub_signed' from server 'localhost_1_6'. (905 ms elapsed)
+          Received 'sub_signed' from server 'localhost_1_1'. (983 ms elapsed)
 Normal Structuring mode def=sub_signed
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
 [gig_analyze] should_ungroup = 0
 [gig_analyze] should_ungroup = 1
 Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
-          Received 'imem' from server 'localhost_1_5'. (6900 ms elapsed)
+          Received 'imem' from server 'localhost_1_0'. (7049 ms elapsed)
 Normal Structuring mode def=imem
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -4967,15 +4967,15 @@ Normal Structuring mode def=extendImm
 Normal Structuring mode def=cdec_350
 Normal Structuring mode def=cdec
         Distributing super-thread jobs: cmux_348 cmux add_unsigned_7
-          Sending 'cmux_348' to server 'localhost_1_4'...
-            Sent 'cmux_348' to server 'localhost_1_4'.
-          Sending 'cmux' to server 'localhost_1_7'...
-            Sent 'cmux' to server 'localhost_1_7'.
-          Sending 'add_unsigned_7' to server 'localhost_1_1'...
-            Sent 'add_unsigned_7' to server 'localhost_1_1'.
-          Received 'cmux_348' from server 'localhost_1_4'. (443 ms elapsed)
-          Received 'cmux' from server 'localhost_1_7'. (438 ms elapsed)
-          Received 'add_unsigned_7' from server 'localhost_1_1'. (896 ms elapsed)
+          Sending 'cmux_348' to server 'localhost_1_6'...
+            Sent 'cmux_348' to server 'localhost_1_6'.
+          Sending 'cmux' to server 'localhost_1_4'...
+            Sent 'cmux' to server 'localhost_1_4'.
+          Sending 'add_unsigned_7' to server 'localhost_1_7'...
+            Sent 'add_unsigned_7' to server 'localhost_1_7'.
+          Received 'cmux_348' from server 'localhost_1_6'. (439 ms elapsed)
+          Received 'cmux' from server 'localhost_1_4'. (437 ms elapsed)
+          Received 'add_unsigned_7' from server 'localhost_1_7'. (904 ms elapsed)
 Normal Structuring mode def=cb_part_1009
 TECH-DECOMP MODE def=cmux_348
 TECH-DECOMP MODE def=cmux
@@ -4988,23 +4988,23 @@ Normal Structuring mode def=cb_part_1005
 Normal Structuring mode def=mux2_377
 Normal Structuring mode def=mux2
         Distributing super-thread jobs: addsub_unsigned_15359 arith_shift_right_vlog_signed shift_left_vlog_unsigned shift_right_vlog_unsigned gt_leq_unsigned_412_15875 gt_leq_signed_15219_15876
-          Sending 'addsub_unsigned_15359' to server 'localhost_1_4'...
-            Sent 'addsub_unsigned_15359' to server 'localhost_1_4'.
-          Sending 'arith_shift_right_vlog_signed' to server 'localhost_1_7'...
-            Sent 'arith_shift_right_vlog_signed' to server 'localhost_1_7'.
-          Sending 'shift_left_vlog_unsigned' to server 'localhost_1_1'...
-            Sent 'shift_left_vlog_unsigned' to server 'localhost_1_1'.
-          Sending 'shift_right_vlog_unsigned' to server 'localhost_1_6'...
-            Sent 'shift_right_vlog_unsigned' to server 'localhost_1_6'.
-          Sending 'gt_leq_unsigned_412_15875' to server 'localhost_1_5'...
-            Sent 'gt_leq_unsigned_412_15875' to server 'localhost_1_5'.
-          Sending 'gt_leq_signed_15219_15876' to server 'localhost_1_3'...
-            Sent 'gt_leq_signed_15219_15876' to server 'localhost_1_3'.
-          Received 'arith_shift_right_vlog_signed' from server 'localhost_1_7'. (321 ms elapsed)
-          Received 'shift_left_vlog_unsigned' from server 'localhost_1_1'. (527 ms elapsed)
-          Received 'shift_right_vlog_unsigned' from server 'localhost_1_6'. (541 ms elapsed)
-          Received 'gt_leq_unsigned_412_15875' from server 'localhost_1_5'. (1400 ms elapsed)
-          Received 'addsub_unsigned_15359' from server 'localhost_1_4'. (1589 ms elapsed)
+          Sending 'addsub_unsigned_15359' to server 'localhost_1_6'...
+            Sent 'addsub_unsigned_15359' to server 'localhost_1_6'.
+          Sending 'arith_shift_right_vlog_signed' to server 'localhost_1_4'...
+            Sent 'arith_shift_right_vlog_signed' to server 'localhost_1_4'.
+          Sending 'shift_left_vlog_unsigned' to server 'localhost_1_7'...
+            Sent 'shift_left_vlog_unsigned' to server 'localhost_1_7'.
+          Sending 'shift_right_vlog_unsigned' to server 'localhost_1_1'...
+            Sent 'shift_right_vlog_unsigned' to server 'localhost_1_1'.
+          Sending 'gt_leq_unsigned_412_15875' to server 'localhost_1_0'...
+            Sent 'gt_leq_unsigned_412_15875' to server 'localhost_1_0'.
+          Sending 'gt_leq_signed_15219_15876' to server 'localhost_1_5'...
+            Sent 'gt_leq_signed_15219_15876' to server 'localhost_1_5'.
+          Received 'arith_shift_right_vlog_signed' from server 'localhost_1_4'. (332 ms elapsed)
+          Received 'shift_left_vlog_unsigned' from server 'localhost_1_7'. (538 ms elapsed)
+          Received 'shift_right_vlog_unsigned' from server 'localhost_1_1'. (557 ms elapsed)
+          Received 'gt_leq_unsigned_412_15875' from server 'localhost_1_0'. (1444 ms elapsed)
+          Received 'addsub_unsigned_15359' from server 'localhost_1_6'. (1618 ms elapsed)
 Normal Structuring mode def=addsub_unsigned_15359
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -5026,7 +5026,7 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
 [gig_analyze] should_ungroup = 1
 Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
-          Received 'gt_leq_signed_15219_15876' from server 'localhost_1_3'. (2376 ms elapsed)
+          Received 'gt_leq_signed_15219_15876' from server 'localhost_1_5'. (2412 ms elapsed)
 Normal Structuring mode def=gt_leq_signed_15219_15876
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -5037,20 +5037,20 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 1
 Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: cb_part_1010
-          Sending 'cb_part_1010' to server 'localhost_1_4'...
-            Sent 'cb_part_1010' to server 'localhost_1_4'.
-          Received 'cb_part_1010' from server 'localhost_1_4'. (1077 ms elapsed)
+          Sending 'cb_part_1010' to server 'localhost_1_6'...
+            Sent 'cb_part_1010' to server 'localhost_1_6'.
+          Received 'cb_part_1010' from server 'localhost_1_6'. (1106 ms elapsed)
 Normal Structuring mode def=increment_unsigned_15975_15977
 Normal Structuring mode def=cb_part_1010
 Normal Structuring mode def=mux_ctl_0x_967
 Normal Structuring mode def=cb_part_1007
         Distributing super-thread jobs: cb_part_1013 mux4
-          Sending 'cb_part_1013' to server 'localhost_1_4'...
-            Sent 'cb_part_1013' to server 'localhost_1_4'.
-          Sending 'mux4' to server 'localhost_1_7'...
-            Sent 'mux4' to server 'localhost_1_7'.
-          Received 'mux4' from server 'localhost_1_7'. (403 ms elapsed)
-          Received 'cb_part_1013' from server 'localhost_1_4'. (1089 ms elapsed)
+          Sending 'cb_part_1013' to server 'localhost_1_6'...
+            Sent 'cb_part_1013' to server 'localhost_1_6'.
+          Sending 'mux4' to server 'localhost_1_4'...
+            Sent 'mux4' to server 'localhost_1_4'.
+          Received 'mux4' from server 'localhost_1_4'. (429 ms elapsed)
+          Received 'cb_part_1013' from server 'localhost_1_6'. (1128 ms elapsed)
 Normal Structuring mode def=increment_unsigned_14941_14943
 Normal Structuring mode def=cb_part_1013
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
@@ -5077,13 +5077,13 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
 Normal Structuring mode def=mux_ctl_0x_969
 Normal Structuring mode def=mux4_1
         Distributing super-thread jobs: cb_part_1006 cb_part_1014
-          Sending 'cb_part_1006' to server 'localhost_1_4'...
-            Sent 'cb_part_1006' to server 'localhost_1_4'.
-          Sending 'cb_part_1014' to server 'localhost_1_7'...
-            Sent 'cb_part_1014' to server 'localhost_1_7'.
-          Received 'cb_part_1006' from server 'localhost_1_4'. (2754 ms elapsed)
+          Sending 'cb_part_1006' to server 'localhost_1_6'...
+            Sent 'cb_part_1006' to server 'localhost_1_6'.
+          Sending 'cb_part_1014' to server 'localhost_1_4'...
+            Sent 'cb_part_1014' to server 'localhost_1_4'.
+          Received 'cb_part_1006' from server 'localhost_1_6'. (2877 ms elapsed)
 Normal Structuring mode def=cb_part_1006
-          Received 'cb_part_1014' from server 'localhost_1_7'. (10873 ms elapsed)
+          Received 'cb_part_1014' from server 'localhost_1_4'. (10957 ms elapsed)
 Normal Structuring mode def=cb_part_1014
 Working on Hinst: CDN_PAS_CONNECTED_FFCi44
 [gig_analyze] should_ungroup = 0
@@ -5104,108 +5104,108 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 1
 Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: cb_oseq_999 cb_seq_1000 cb_seq_1002
-          Sending 'cb_oseq_999' to server 'localhost_1_4'...
-            Sent 'cb_oseq_999' to server 'localhost_1_4'.
-          Sending 'cb_seq_1000' to server 'localhost_1_7'...
-            Sent 'cb_seq_1000' to server 'localhost_1_7'.
-          Sending 'cb_seq_1002' to server 'localhost_1_1'...
-            Sent 'cb_seq_1002' to server 'localhost_1_1'.
-          Received 'cb_seq_1002' from server 'localhost_1_1'. (272 ms elapsed)
-          Received 'cb_seq_1000' from server 'localhost_1_7'. (603 ms elapsed)
-          Received 'cb_oseq_999' from server 'localhost_1_4'. (9144 ms elapsed)
+          Sending 'cb_oseq_999' to server 'localhost_1_6'...
+            Sent 'cb_oseq_999' to server 'localhost_1_6'.
+          Sending 'cb_seq_1000' to server 'localhost_1_4'...
+            Sent 'cb_seq_1000' to server 'localhost_1_4'.
+          Sending 'cb_seq_1002' to server 'localhost_1_7'...
+            Sent 'cb_seq_1002' to server 'localhost_1_7'.
+          Received 'cb_seq_1002' from server 'localhost_1_7'. (262 ms elapsed)
+          Received 'cb_seq_1000' from server 'localhost_1_4'. (611 ms elapsed)
+          Received 'cb_oseq_999' from server 'localhost_1_6'. (9145 ms elapsed)
 Normal Structuring mode def=cb_oseq_999
 Normal Structuring mode def=cb_seq_1000
 Normal Structuring mode def=cb_seq_1002
         Distributing super-thread jobs: cb_seq_998 csa_tree_ADD_TC_OP_group_2_778
-          Sending 'cb_seq_998' to server 'localhost_1_4'...
-            Sent 'cb_seq_998' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_1_7'.
-          Received 'cb_seq_998' from server 'localhost_1_4'. (670 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_group_2_778' from server 'localhost_1_7'. (684 ms elapsed)
+          Sending 'cb_seq_998' to server 'localhost_1_6'...
+            Sent 'cb_seq_998' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_1_4'.
+          Received 'cb_seq_998' from server 'localhost_1_6'. (677 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_778' from server 'localhost_1_4'. (698 ms elapsed)
 Normal Structuring mode def=skew_N4_DATA_W8
 Normal Structuring mode def=cb_seq_998
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_778
 Normal Structuring mode def=cb_oseq
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_group_2_779 csa_tree_ADD_TC_OP_group_2_782
-          Sending 'csa_tree_ADD_TC_OP_group_2_779' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_779' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_782' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_782' to server 'localhost_1_7'.
-          Received 'csa_tree_ADD_TC_OP_group_2_779' from server 'localhost_1_4'. (670 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_group_2_779' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_779' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_782' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_782' to server 'localhost_1_4'.
+          Received 'csa_tree_ADD_TC_OP_group_2_779' from server 'localhost_1_6'. (686 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_779
-          Received 'csa_tree_ADD_TC_OP_group_2_782' from server 'localhost_1_7'. (700 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_782' from server 'localhost_1_4'. (725 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_782
 Normal Structuring mode def=cb_oseq_971
 Normal Structuring mode def=cb_oseq_977
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_group_2_786 csa_tree_ADD_TC_OP_group_2_783 csa_tree_ADD_TC_OP_group_2_780
-          Sending 'csa_tree_ADD_TC_OP_group_2_786' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_786' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_783' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_783' to server 'localhost_1_7'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_780' to server 'localhost_1_1'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_780' to server 'localhost_1_1'.
-          Received 'csa_tree_ADD_TC_OP_group_2_786' from server 'localhost_1_4'. (710 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_group_2_786' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_786' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_783' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_783' to server 'localhost_1_4'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_780' to server 'localhost_1_7'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_780' to server 'localhost_1_7'.
+          Received 'csa_tree_ADD_TC_OP_group_2_786' from server 'localhost_1_6'. (718 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_786
-          Received 'csa_tree_ADD_TC_OP_group_2_783' from server 'localhost_1_7'. (752 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_783' from server 'localhost_1_4'. (753 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_783
-          Received 'csa_tree_ADD_TC_OP_group_2_780' from server 'localhost_1_1'. (763 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_780' from server 'localhost_1_7'. (761 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_780
 Normal Structuring mode def=cb_oseq_985
 Normal Structuring mode def=cb_oseq_973
 Normal Structuring mode def=cb_oseq_979
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_group_2_781 csa_tree_ADD_TC_OP_group_2_790 csa_tree_ADD_TC_OP_group_2_784 csa_tree_ADD_TC_OP_group_2_787
-          Sending 'csa_tree_ADD_TC_OP_group_2_781' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_781' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_790' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_790' to server 'localhost_1_7'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_784' to server 'localhost_1_1'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_784' to server 'localhost_1_1'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_787' to server 'localhost_1_6'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_787' to server 'localhost_1_6'.
-          Received 'csa_tree_ADD_TC_OP_group_2_781' from server 'localhost_1_4'. (710 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_group_2_781' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_781' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_790' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_790' to server 'localhost_1_4'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_784' to server 'localhost_1_7'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_784' to server 'localhost_1_7'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_787' to server 'localhost_1_1'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_787' to server 'localhost_1_1'.
+          Received 'csa_tree_ADD_TC_OP_group_2_781' from server 'localhost_1_6'. (725 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_781
-          Received 'csa_tree_ADD_TC_OP_group_2_790' from server 'localhost_1_7'. (796 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_790' from server 'localhost_1_4'. (786 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_790
-          Received 'csa_tree_ADD_TC_OP_group_2_787' from server 'localhost_1_6'. (761 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_group_2_784' from server 'localhost_1_1'. (836 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_784' from server 'localhost_1_7'. (803 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_784
+          Received 'csa_tree_ADD_TC_OP_group_2_787' from server 'localhost_1_1'. (828 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_787
 Normal Structuring mode def=cb_oseq_987
 Normal Structuring mode def=cb_oseq_975
 Normal Structuring mode def=cb_oseq_981
 Normal Structuring mode def=cb_oseq_993
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_group_2_785 csa_tree_ADD_TC_OP_group_2_788 csa_tree_ADD_TC_OP_group_2_791
-          Sending 'csa_tree_ADD_TC_OP_group_2_785' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_785' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_788' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_788' to server 'localhost_1_7'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_1_1'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_1_1'.
-          Received 'csa_tree_ADD_TC_OP_group_2_785' from server 'localhost_1_4'. (678 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_group_2_785' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_785' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_788' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_788' to server 'localhost_1_4'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_1_7'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_1_7'.
+          Received 'csa_tree_ADD_TC_OP_group_2_785' from server 'localhost_1_6'. (710 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_785
-          Received 'csa_tree_ADD_TC_OP_group_2_788' from server 'localhost_1_7'. (728 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_788' from server 'localhost_1_4'. (785 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_788
-          Received 'csa_tree_ADD_TC_OP_group_2_791' from server 'localhost_1_1'. (719 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_791' from server 'localhost_1_7'. (777 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_791
 Normal Structuring mode def=cb_oseq_983
 Normal Structuring mode def=cb_oseq_995
 Normal Structuring mode def=cb_oseq_989
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_group_2 csa_tree_ADD_TC_OP_group_2_789
-          Sending 'csa_tree_ADD_TC_OP_group_2' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_group_2' to server 'localhost_1_4'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_789' to server 'localhost_1_7'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_789' to server 'localhost_1_7'.
-          Received 'csa_tree_ADD_TC_OP_group_2' from server 'localhost_1_4'. (663 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_group_2' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_group_2' to server 'localhost_1_6'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_789' to server 'localhost_1_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_789' to server 'localhost_1_4'.
+          Received 'csa_tree_ADD_TC_OP_group_2' from server 'localhost_1_6'. (697 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2
-          Received 'csa_tree_ADD_TC_OP_group_2_789' from server 'localhost_1_7'. (702 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_789' from server 'localhost_1_4'. (721 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_group_2_789
 Normal Structuring mode def=cb_oseq_997
 Normal Structuring mode def=cb_oseq_991
         Distributing super-thread jobs: csa_tree_ADD_TC_OP_group_2_777
-          Sending 'csa_tree_ADD_TC_OP_group_2_777' to server 'localhost_1_4'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_777' to server 'localhost_1_4'.
-          Received 'csa_tree_ADD_TC_OP_group_2_777' from server 'localhost_1_4'. (675 ms elapsed)
+          Sending 'csa_tree_ADD_TC_OP_group_2_777' to server 'localhost_1_6'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_777' to server 'localhost_1_6'.
+          Received 'csa_tree_ADD_TC_OP_group_2_777' from server 'localhost_1_6'. (669 ms elapsed)
 Normal Structuring mode def=cb_seq_992
 Normal Structuring mode def=cb_seq_970
 Normal Structuring mode def=cb_seq_978
@@ -5256,20 +5256,20 @@ Target path end-point (Pin: u_cpu/regfile_inst/mem_reg[26][31]/d)
 +-----------+-----------------------------+-----+----------------------+---------------------------+
 |   Host    |           Machine           | CPU | Physical Memory (MB) | Peak Physical Memory (MB) |
 +-----------+-----------------------------+-----+----------------------+---------------------------+
-| localhost | cademics-cepedi.localdomain |  8  |        2030.5        |          2030.5           |
+| localhost | cademics-cepedi.localdomain |  8  |        2000.1        |          2000.1           |
 +-----------+-----------------------------+-----+----------------------+---------------------------+
 
 +---------------+----------------------+---------------------------+
 |    Server     | Physical Memory (MB) | Peak Physical Memory (MB) |
 +---------------+----------------------+---------------------------+
-| localhost_1_6 |      185.2 [1]       |          [1] [2]          |
-| localhost_1_2 |      151.2 [1]       |          [1] [2]          |
-| localhost_1_5 |      181.7 [1]       |          [1] [2]          |
-| localhost_1_1 |      187.0 [1]       |          [1] [2]          |
-| localhost_1_0 |    1464.7 [3] [4]    |        [3] [2] [4]        |
-| localhost_1_4 |      223.7 [1]       |          [1] [2]          |
-| localhost_1_3 |      179.5 [1]       |          [1] [2]          |
-| localhost_1_7 |      201.9 [1]       |          [1] [2]          |
+| localhost_1_3 |      149.1 [1]       |          [1] [2]          |
+| localhost_1_0 |    1454.9 [3] [4]    |        [3] [2] [4]        |
+| localhost_1_1 |      184.9 [1]       |          [1] [2]          |
+| localhost_1_4 |      201.3 [1]       |          [1] [2]          |
+| localhost_1_2 |      149.1 [1]       |          [1] [2]          |
+| localhost_1_5 |      179.3 [1]       |          [1] [2]          |
+| localhost_1_7 |      186.8 [1]       |          [1] [2]          |
+| localhost_1_6 |      223.5 [1]       |          [1] [2]          |
 +---------------+----------------------+---------------------------+
 [1] Memory is included in parent localhost_1_0.
 [2] Peak physical memory is not available for forked background servers.
@@ -5294,7 +5294,7 @@ State Retention instances           0          0.0
 --------------------------------------------------
 
 Info    : Using '2' number of super-threading servers using the attribute 'super_thread_servers' could have
-          saved '14' more seconds during global map.
+          saved '15' more seconds during global map.
 Info    : Using '4' number of super-threading servers using the attribute 'super_thread_servers' could have
           saved '19' more seconds during global map.
 Starting post first-condense unobservable FF removal
@@ -5331,9 +5331,9 @@ Detecting unobservable FF's ... (design is not uniquified)
     Detected unobservable FF: u_cpu/regfile_inst/mem_reg[3][29]
     Detected unobservable FF: u_cpu/regfile_inst/mem_reg[3][30]
     Detected unobservable FF: u_cpu/regfile_inst/mem_reg[3][31]
-Detected 32 unobservable FF's cputime(detection/total) = 7.402 /7.796 seconds
+Detected 32 unobservable FF's cputime(detection/total) = 7.321 /7.703 seconds
 Unobservable FF redundancy removal succeeded.
-Done post first-condense unobservable FF removal (9.00 cpu seconds) (10.00 elapsed cpu seconds)
+Done post first-condense unobservable FF removal (9.00 cpu seconds) (9.00 elapsed cpu seconds)
 Advanced structuring report (syn_gen):
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 |                                                                                    | Graph                | Opt. Graph           | Result         |                               | 
@@ -5350,36 +5350,36 @@ Sum of reduced nodes/levels = 0 / 0
 |------------------------------------------------------------------------------------+----------------------+----------------------+----------------+-------------------------------|
 | Name                                                                       | Tag   | #nodes | #and | #lvl | #nodes | #and | #lvl | Acc | Time     | Netlist ID                    | 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-| cb_oseq_999                                                                | FCOPT |  10778 |  350 |   69 |  10698 |  270 |    9 | Y   |     3.52 | cb_oseq_999                   | 
-| cb_part_1014                                                               | FCOPT |   3666 |  788 |   90 |   3513 |  635 |   37 | Y   |     6.00 | cb_part_1014                  | 
-| cb_part_1006                                                               | FCOPT |   6055 |   64 |  157 |   6040 |   49 |    3 | Y   |     0.88 | cb_part_1006                  | 
+| cb_oseq_999                                                                | FCOPT |  10778 |  350 |   69 |  10698 |  270 |    9 | Y   |     3.50 | cb_oseq_999                   | 
+| cb_part_1014                                                               | FCOPT |   3666 |  788 |   90 |   3513 |  635 |   37 | Y   |     6.04 | cb_part_1014                  | 
+| cb_part_1006                                                               | FCOPT |   6055 |   64 |  157 |   6040 |   49 |    3 | Y   |     0.94 | cb_part_1006                  | 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Number of filtered rows: 45
-Runtime accepts/rejects/total =    19.70 /     5.05 /    24.75
+Runtime accepts/rejects/total =    20.20 /     5.12 /    25.32
 Accepts/rejects/total = 13 / 35 / 48
 Sum of reduced nodes/levels = 498 / 855
-PBS_Generic_Opt-Post - Elapsed_Time 174, CPU_Time 130.37426100000002
+PBS_Generic_Opt-Post - Elapsed_Time 177, CPU_Time 134.258018
 stamp 'PBS_Generic_Opt-Post' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) | 100.0(100.0) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) | 100.0(100.0) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
 Info: CPU time includes time of parent + longest thread
-PBS_Generic-Postgen HBO Optimizations - Elapsed_Time 1, CPU_Time 1.0
+PBS_Generic-Postgen HBO Optimizations - Elapsed_Time 1, CPU_Time 0.0
 stamp 'PBS_Generic-Postgen HBO Optimizations' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  99.3( 99.4) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) | 100.0( 99.4) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.7(  0.6) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.6) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -5419,31 +5419,31 @@ stamp 'PBS_TechMap-Start' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  97.2( 97.8) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  98.0( 97.8) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.7(  0.6) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.5) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   2.1(  1.7) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   2.0(  1.6) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
 Info: CPU time includes time of parent + longest thread
-PBS_TechMap-Premap HBO Optimizations - Elapsed_Time 0, CPU_Time 0.0
+PBS_TechMap-Premap HBO Optimizations - Elapsed_Time 0, CPU_Time 1.0
 stamp 'PBS_TechMap-Premap HBO Optimizations' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  97.2( 97.8) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  97.3( 97.8) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.7(  0.6) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.5) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   2.1(  1.7) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   2.0(  1.6) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.7(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -5455,57 +5455,57 @@ Mapper: Libraries have:
 Info    : Attempting to launch a super-threading server. [ST-120]
         : Attempting to Launch server 1 of 8.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_0' is forked process '18146' on this host.
+        : The server 'localhost_2_0' is forked process '1789' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_1' is forked process '18148' on this host.
+        : The server 'localhost_2_1' is forked process '1791' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_2' is forked process '18150' on this host.
+        : The server 'localhost_2_2' is forked process '1793' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_3' is forked process '18152' on this host.
+        : The server 'localhost_2_3' is forked process '1795' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_4' is forked process '18154' on this host.
+        : The server 'localhost_2_4' is forked process '1797' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_5' is forked process '18156' on this host.
+        : The server 'localhost_2_5' is forked process '1799' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_6' is forked process '18158' on this host.
+        : The server 'localhost_2_6' is forked process '1801' on this host.
 Info    : Connection established with super-threading server. [ST-110]
-        : The server 'localhost_2_7' is forked process '18160' on this host.
+        : The server 'localhost_2_7' is forked process '1803' on this host.
 Multi-threaded Virtual Mapping    (8 threads per ST process, 8 of 16 CPUs usable)
 Normal Structuring mode def=cb_part_1072
         Distributing super-thread jobs: cb_oseq_1066 mux_ctl_1x csa_tree_ADD_TC_OP_11_group_543 csa_tree_ADD_TC_OP_16_group_544 csa_tree_ADD_TC_OP_21_group_545 sub_signed imem increment_unsigned_14941_14943 add_signed_821 add_signed increment_unsigned_15975_15977
           Sending 'cb_oseq_1066' to server 'localhost_2_1'...
             Sent 'cb_oseq_1066' to server 'localhost_2_1'.
-          Sending 'mux_ctl_1x' to server 'localhost_2_0'...
-            Sent 'mux_ctl_1x' to server 'localhost_2_0'.
-          Sending 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_6'...
-            Sent 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_6'.
-          Sending 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_2'...
-            Sent 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_2'.
-          Sending 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_5'...
-            Sent 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_5'.
-          Sending 'sub_signed' to server 'localhost_2_7'...
-            Sent 'sub_signed' to server 'localhost_2_7'.
-          Sending 'imem' to server 'localhost_2_4'...
-            Sent 'imem' to server 'localhost_2_4'.
-          Sending 'increment_unsigned_14941_14943' to server 'localhost_2_3'...
-            Sent 'increment_unsigned_14941_14943' to server 'localhost_2_3'.
-          Received 'increment_unsigned_14941_14943' from server 'localhost_2_3'. (408 ms elapsed)
-          Sending 'add_signed_821' to server 'localhost_2_3'...
-            Sent 'add_signed_821' to server 'localhost_2_3'.
-          Received 'csa_tree_ADD_TC_OP_21_group_545' from server 'localhost_2_5'. (616 ms elapsed)
-          Sending 'add_signed' to server 'localhost_2_5'...
-            Sent 'add_signed' to server 'localhost_2_5'.
-          Received 'sub_signed' from server 'localhost_2_7'. (691 ms elapsed)
-          Sending 'increment_unsigned_15975_15977' to server 'localhost_2_7'...
-            Sent 'increment_unsigned_15975_15977' to server 'localhost_2_7'.
-          Received 'csa_tree_ADD_TC_OP_11_group_543' from server 'localhost_2_6'. (849 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_16_group_544' from server 'localhost_2_2'. (896 ms elapsed)
-          Received 'add_signed' from server 'localhost_2_5'. (325 ms elapsed)
-          Received 'add_signed_821' from server 'localhost_2_3'. (691 ms elapsed)
-          Received 'increment_unsigned_15975_15977' from server 'localhost_2_7'. (692 ms elapsed)
-          Received 'imem' from server 'localhost_2_4'. (1569 ms elapsed)
-          Received 'mux_ctl_1x' from server 'localhost_2_0'. (1985 ms elapsed)
-          Received 'cb_oseq_1066' from server 'localhost_2_1'. (4093 ms elapsed)
+          Sending 'mux_ctl_1x' to server 'localhost_2_5'...
+            Sent 'mux_ctl_1x' to server 'localhost_2_5'.
+          Sending 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_7'...
+            Sent 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_7'.
+          Sending 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_4'...
+            Sent 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_4'.
+          Sending 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_0'...
+            Sent 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_0'.
+          Sending 'sub_signed' to server 'localhost_2_6'...
+            Sent 'sub_signed' to server 'localhost_2_6'.
+          Sending 'imem' to server 'localhost_2_3'...
+            Sent 'imem' to server 'localhost_2_3'.
+          Sending 'increment_unsigned_14941_14943' to server 'localhost_2_2'...
+            Sent 'increment_unsigned_14941_14943' to server 'localhost_2_2'.
+          Received 'increment_unsigned_14941_14943' from server 'localhost_2_2'. (406 ms elapsed)
+          Sending 'add_signed_821' to server 'localhost_2_2'...
+            Sent 'add_signed_821' to server 'localhost_2_2'.
+          Received 'csa_tree_ADD_TC_OP_21_group_545' from server 'localhost_2_0'. (644 ms elapsed)
+          Sending 'add_signed' to server 'localhost_2_0'...
+            Sent 'add_signed' to server 'localhost_2_0'.
+          Received 'csa_tree_ADD_TC_OP_16_group_544' from server 'localhost_2_4'. (1080 ms elapsed)
+          Sending 'increment_unsigned_15975_15977' to server 'localhost_2_4'...
+            Sent 'increment_unsigned_15975_15977' to server 'localhost_2_4'.
+          Received 'csa_tree_ADD_TC_OP_11_group_543' from server 'localhost_2_7'. (1120 ms elapsed)
+          Received 'sub_signed' from server 'localhost_2_6'. (1057 ms elapsed)
+          Received 'add_signed_821' from server 'localhost_2_2'. (702 ms elapsed)
+          Received 'add_signed' from server 'localhost_2_0'. (274 ms elapsed)
+          Received 'increment_unsigned_15975_15977' from server 'localhost_2_4'. (287 ms elapsed)
+          Received 'imem' from server 'localhost_2_3'. (1641 ms elapsed)
+          Received 'mux_ctl_1x' from server 'localhost_2_5'. (2033 ms elapsed)
+          Received 'cb_oseq_1066' from server 'localhost_2_1'. (4124 ms elapsed)
 Normal Structuring mode def=cb_oseq_1066
 Working on Hinst: CDN_PAS_CONNECTED_FFCi
 [gig_analyze] should_ungroup = 0
@@ -5580,19 +5580,19 @@ Normal Structuring mode def=cdec
         Distributing super-thread jobs: cmux_348 cmux csa_tree_ADD_TC_OP_group_2_778 csa_tree_ADD_TC_OP_group_2_791 add_unsigned_7
           Sending 'cmux_348' to server 'localhost_2_1'...
             Sent 'cmux_348' to server 'localhost_2_1'.
-          Sending 'cmux' to server 'localhost_2_0'...
-            Sent 'cmux' to server 'localhost_2_0'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_6'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_6'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_2'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_2'.
-          Sending 'add_unsigned_7' to server 'localhost_2_5'...
-            Sent 'add_unsigned_7' to server 'localhost_2_5'.
-          Received 'cmux_348' from server 'localhost_2_1'. (390 ms elapsed)
-          Received 'cmux' from server 'localhost_2_0'. (330 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_group_2_791' from server 'localhost_2_2'. (698 ms elapsed)
-          Received 'add_unsigned_7' from server 'localhost_2_5'. (922 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_group_2_778' from server 'localhost_2_6'. (1072 ms elapsed)
+          Sending 'cmux' to server 'localhost_2_5'...
+            Sent 'cmux' to server 'localhost_2_5'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_7'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_7'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_4'.
+          Sending 'add_unsigned_7' to server 'localhost_2_0'...
+            Sent 'add_unsigned_7' to server 'localhost_2_0'.
+          Received 'cmux_348' from server 'localhost_2_1'. (321 ms elapsed)
+          Received 'cmux' from server 'localhost_2_5'. (357 ms elapsed)
+          Received 'add_unsigned_7' from server 'localhost_2_0'. (934 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_791' from server 'localhost_2_4'. (1375 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_778' from server 'localhost_2_7'. (1408 ms elapsed)
 Normal Structuring mode def=cb_part_1070
 TECH-DECOMP MODE def=cmux_348
 TECH-DECOMP MODE def=cmux
@@ -5626,22 +5626,22 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_CONNECTED_FFCi3
         Distributing super-thread jobs: arith_shift_right_vlog_signed addsub_unsigned_15359 shift_left_vlog_unsigned shift_right_vlog_unsigned gt_leq_unsigned_412_15875 gt_leq_signed_15219_15876
           Sending 'arith_shift_right_vlog_signed' to server 'localhost_2_1'...
             Sent 'arith_shift_right_vlog_signed' to server 'localhost_2_1'.
-          Sending 'addsub_unsigned_15359' to server 'localhost_2_0'...
-            Sent 'addsub_unsigned_15359' to server 'localhost_2_0'.
-          Sending 'shift_left_vlog_unsigned' to server 'localhost_2_6'...
-            Sent 'shift_left_vlog_unsigned' to server 'localhost_2_6'.
-          Sending 'shift_right_vlog_unsigned' to server 'localhost_2_2'...
-            Sent 'shift_right_vlog_unsigned' to server 'localhost_2_2'.
-          Sending 'gt_leq_unsigned_412_15875' to server 'localhost_2_5'...
-            Sent 'gt_leq_unsigned_412_15875' to server 'localhost_2_5'.
-          Sending 'gt_leq_signed_15219_15876' to server 'localhost_2_7'...
-            Sent 'gt_leq_signed_15219_15876' to server 'localhost_2_7'.
-          Received 'gt_leq_unsigned_412_15875' from server 'localhost_2_5'. (323 ms elapsed)
-          Received 'gt_leq_signed_15219_15876' from server 'localhost_2_7'. (369 ms elapsed)
-          Received 'addsub_unsigned_15359' from server 'localhost_2_0'. (717 ms elapsed)
-          Received 'shift_right_vlog_unsigned' from server 'localhost_2_2'. (955 ms elapsed)
-          Received 'shift_left_vlog_unsigned' from server 'localhost_2_6'. (1002 ms elapsed)
-          Received 'arith_shift_right_vlog_signed' from server 'localhost_2_1'. (1049 ms elapsed)
+          Sending 'addsub_unsigned_15359' to server 'localhost_2_5'...
+            Sent 'addsub_unsigned_15359' to server 'localhost_2_5'.
+          Sending 'shift_left_vlog_unsigned' to server 'localhost_2_7'...
+            Sent 'shift_left_vlog_unsigned' to server 'localhost_2_7'.
+          Sending 'shift_right_vlog_unsigned' to server 'localhost_2_4'...
+            Sent 'shift_right_vlog_unsigned' to server 'localhost_2_4'.
+          Sending 'gt_leq_unsigned_412_15875' to server 'localhost_2_0'...
+            Sent 'gt_leq_unsigned_412_15875' to server 'localhost_2_0'.
+          Sending 'gt_leq_signed_15219_15876' to server 'localhost_2_6'...
+            Sent 'gt_leq_signed_15219_15876' to server 'localhost_2_6'.
+          Received 'gt_leq_unsigned_412_15875' from server 'localhost_2_0'. (292 ms elapsed)
+          Received 'gt_leq_signed_15219_15876' from server 'localhost_2_6'. (377 ms elapsed)
+          Received 'addsub_unsigned_15359' from server 'localhost_2_5'. (726 ms elapsed)
+          Received 'shift_left_vlog_unsigned' from server 'localhost_2_7'. (954 ms elapsed)
+          Received 'shift_right_vlog_unsigned' from server 'localhost_2_4'. (959 ms elapsed)
+          Received 'arith_shift_right_vlog_signed' from server 'localhost_2_1'. (1075 ms elapsed)
 Normal Structuring mode def=arith_shift_right_vlog_signed
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -5711,7 +5711,7 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: cb_part_1071
           Sending 'cb_part_1071' to server 'localhost_2_1'...
             Sent 'cb_part_1071' to server 'localhost_2_1'.
-          Received 'cb_part_1071' from server 'localhost_2_1'. (1530 ms elapsed)
+          Received 'cb_part_1071' from server 'localhost_2_1'. (1564 ms elapsed)
 Normal Structuring mode def=cb_part_1071
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -5728,10 +5728,10 @@ Normal Structuring mode def=cb_part
         Distributing super-thread jobs: cb_part_1073 mux4
           Sending 'cb_part_1073' to server 'localhost_2_1'...
             Sent 'cb_part_1073' to server 'localhost_2_1'.
-          Sending 'mux4' to server 'localhost_2_0'...
-            Sent 'mux4' to server 'localhost_2_0'.
-          Received 'mux4' from server 'localhost_2_0'. (351 ms elapsed)
-          Received 'cb_part_1073' from server 'localhost_2_1'. (2268 ms elapsed)
+          Sending 'mux4' to server 'localhost_2_5'...
+            Sent 'mux4' to server 'localhost_2_5'.
+          Received 'mux4' from server 'localhost_2_5'. (342 ms elapsed)
+          Received 'cb_part_1073' from server 'localhost_2_1'. (2298 ms elapsed)
 Normal Structuring mode def=cb_part_1073
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -5768,12 +5768,12 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_CONNECTED_FFCi3
         Distributing super-thread jobs: cb_seq_1065 cb_seq_1067 mux4_1
           Sending 'cb_seq_1065' to server 'localhost_2_1'...
             Sent 'cb_seq_1065' to server 'localhost_2_1'.
-          Sending 'cb_seq_1067' to server 'localhost_2_0'...
-            Sent 'cb_seq_1067' to server 'localhost_2_0'.
-          Sending 'mux4_1' to server 'localhost_2_6'...
-            Sent 'mux4_1' to server 'localhost_2_6'.
-          Received 'mux4_1' from server 'localhost_2_6'. (466 ms elapsed)
-          Received 'cb_seq_1065' from server 'localhost_2_1'. (10767 ms elapsed)
+          Sending 'cb_seq_1067' to server 'localhost_2_5'...
+            Sent 'cb_seq_1067' to server 'localhost_2_5'.
+          Sending 'mux4_1' to server 'localhost_2_7'...
+            Sent 'mux4_1' to server 'localhost_2_7'.
+          Received 'mux4_1' from server 'localhost_2_7'. (443 ms elapsed)
+          Received 'cb_seq_1065' from server 'localhost_2_1'. (11718 ms elapsed)
 Normal Structuring mode def=cb_seq_1065
 	1024	 CDN_PAS_CONNECTED_FFCi1040
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
@@ -5794,7 +5794,7 @@ Working on Hinst: CDN_PAS_SKIP_FFC_1i
 [gig_analyze] should_ungroup = 0
 [gig_analyze] should_ungroup = 1
 Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_1i
-          Received 'cb_seq_1067' from server 'localhost_2_0'. (18306 ms elapsed)
+          Received 'cb_seq_1067' from server 'localhost_2_5'. (19085 ms elapsed)
 Normal Structuring mode def=cb_seq_1067
 	348	 CDN_PAS_CONNECTED_FFCi359
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
@@ -5819,7 +5819,7 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: mux_ctl_2x
           Sending 'mux_ctl_2x' to server 'localhost_2_1'...
             Sent 'mux_ctl_2x' to server 'localhost_2_1'.
-          Received 'mux_ctl_2x' from server 'localhost_2_1'. (7026 ms elapsed)
+          Received 'mux_ctl_2x' from server 'localhost_2_1'. (7309 ms elapsed)
 Normal Structuring mode def=cb_seq
 Normal Structuring mode def=cb_seq_1051
 Normal Structuring mode def=cb_seq_1041
@@ -5884,7 +5884,7 @@ Multi-threaded Technology Mapping (8 threads per ST process, 8 of 16 CPUs usable
         Distributing super-thread jobs: mux_ctl_2x
           Sending 'mux_ctl_2x' to server 'localhost_2_1'...
             Sent 'mux_ctl_2x' to server 'localhost_2_1'.
-          Received 'mux_ctl_2x' from server 'localhost_2_1'. (7825 ms elapsed)
+          Received 'mux_ctl_2x' from server 'localhost_2_1'. (8281 ms elapsed)
 Normal Structuring mode def=cb_seq_1057
 Normal Structuring mode def=pc
 Normal Structuring mode def=cb_seq_1055
@@ -5917,9 +5917,9 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: cb_seq_1065 cb_seq_1067
           Sending 'cb_seq_1065' to server 'localhost_2_1'...
             Sent 'cb_seq_1065' to server 'localhost_2_1'.
-          Sending 'cb_seq_1067' to server 'localhost_2_0'...
-            Sent 'cb_seq_1067' to server 'localhost_2_0'.
-          Received 'cb_seq_1065' from server 'localhost_2_1'. (10562 ms elapsed)
+          Sending 'cb_seq_1067' to server 'localhost_2_5'...
+            Sent 'cb_seq_1067' to server 'localhost_2_5'.
+          Received 'cb_seq_1065' from server 'localhost_2_1'. (11494 ms elapsed)
 Normal Structuring mode def=cb_seq_1065
 	1024	 CDN_PAS_CONNECTED_FFCi1037
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
@@ -5932,7 +5932,7 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 
 INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
 
-          Received 'cb_seq_1067' from server 'localhost_2_0'. (15050 ms elapsed)
+          Received 'cb_seq_1067' from server 'localhost_2_5'. (15784 ms elapsed)
 Normal Structuring mode def=cb_seq_1067
 	359	 CDN_PAS_CONNECTED_FFCi362
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
@@ -5946,7 +5946,7 @@ Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: mux4_1
           Sending 'mux4_1' to server 'localhost_2_1'...
             Sent 'mux4_1' to server 'localhost_2_1'.
-          Received 'mux4_1' from server 'localhost_2_1'. (475 ms elapsed)
+          Received 'mux4_1' from server 'localhost_2_1'. (499 ms elapsed)
 Normal Structuring mode def=mux4_1
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -5972,10 +5972,10 @@ INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_CONNECTED_FFCi3
         Distributing super-thread jobs: cb_part_1073 mux4
           Sending 'cb_part_1073' to server 'localhost_2_1'...
             Sent 'cb_part_1073' to server 'localhost_2_1'.
-          Sending 'mux4' to server 'localhost_2_0'...
-            Sent 'mux4' to server 'localhost_2_0'.
-          Received 'mux4' from server 'localhost_2_0'. (348 ms elapsed)
-          Received 'cb_part_1073' from server 'localhost_2_1'. (2446 ms elapsed)
+          Sending 'mux4' to server 'localhost_2_5'...
+            Sent 'mux4' to server 'localhost_2_5'.
+          Received 'mux4' from server 'localhost_2_5'. (378 ms elapsed)
+          Received 'cb_part_1073' from server 'localhost_2_1'. (2556 ms elapsed)
 Normal Structuring mode def=cb_part_1073
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -6003,7 +6003,7 @@ Normal Structuring mode def=mux_ctl_0x_1034
         Distributing super-thread jobs: cb_part_1071
           Sending 'cb_part_1071' to server 'localhost_2_1'...
             Sent 'cb_part_1071' to server 'localhost_2_1'.
-          Received 'cb_part_1071' from server 'localhost_2_1'. (8673 ms elapsed)
+          Received 'cb_part_1071' from server 'localhost_2_1'. (8976 ms elapsed)
 Normal Structuring mode def=cb_part_1071
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -6013,17 +6013,17 @@ Ungrouping hinst:hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
         Distributing super-thread jobs: arith_shift_right_vlog_signed shift_left_vlog_unsigned shift_right_vlog_unsigned addsub_unsigned_15359 gt_leq_unsigned_412_15875 gt_leq_signed_15219_15876
           Sending 'arith_shift_right_vlog_signed' to server 'localhost_2_1'...
             Sent 'arith_shift_right_vlog_signed' to server 'localhost_2_1'.
-          Sending 'shift_left_vlog_unsigned' to server 'localhost_2_0'...
-            Sent 'shift_left_vlog_unsigned' to server 'localhost_2_0'.
-          Sending 'shift_right_vlog_unsigned' to server 'localhost_2_6'...
-            Sent 'shift_right_vlog_unsigned' to server 'localhost_2_6'.
-          Sending 'addsub_unsigned_15359' to server 'localhost_2_2'...
-            Sent 'addsub_unsigned_15359' to server 'localhost_2_2'.
-          Sending 'gt_leq_unsigned_412_15875' to server 'localhost_2_5'...
-            Sent 'gt_leq_unsigned_412_15875' to server 'localhost_2_5'.
-          Sending 'gt_leq_signed_15219_15876' to server 'localhost_2_7'...
-            Sent 'gt_leq_signed_15219_15876' to server 'localhost_2_7'.
-          Received 'arith_shift_right_vlog_signed' from server 'localhost_2_1'. (1806 ms elapsed)
+          Sending 'shift_left_vlog_unsigned' to server 'localhost_2_5'...
+            Sent 'shift_left_vlog_unsigned' to server 'localhost_2_5'.
+          Sending 'shift_right_vlog_unsigned' to server 'localhost_2_7'...
+            Sent 'shift_right_vlog_unsigned' to server 'localhost_2_7'.
+          Sending 'addsub_unsigned_15359' to server 'localhost_2_4'...
+            Sent 'addsub_unsigned_15359' to server 'localhost_2_4'.
+          Sending 'gt_leq_unsigned_412_15875' to server 'localhost_2_0'...
+            Sent 'gt_leq_unsigned_412_15875' to server 'localhost_2_0'.
+          Sending 'gt_leq_signed_15219_15876' to server 'localhost_2_6'...
+            Sent 'gt_leq_signed_15219_15876' to server 'localhost_2_6'.
+          Received 'arith_shift_right_vlog_signed' from server 'localhost_2_1'. (1917 ms elapsed)
 Normal Structuring mode def=arith_shift_right_vlog_signed
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -6036,8 +6036,8 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
 
 Normal Structuring mode def=arith_shift_right_vlog_signed
-          Received 'shift_right_vlog_unsigned' from server 'localhost_2_6'. (1978 ms elapsed)
-          Received 'shift_left_vlog_unsigned' from server 'localhost_2_0'. (2343 ms elapsed)
+          Received 'shift_right_vlog_unsigned' from server 'localhost_2_7'. (2024 ms elapsed)
+          Received 'shift_left_vlog_unsigned' from server 'localhost_2_5'. (2136 ms elapsed)
 Normal Structuring mode def=shift_left_vlog_unsigned
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -6062,9 +6062,9 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
 
 Normal Structuring mode def=shift_right_vlog_unsigned
-          Received 'gt_leq_signed_15219_15876' from server 'localhost_2_7'. (2587 ms elapsed)
-          Received 'gt_leq_unsigned_412_15875' from server 'localhost_2_5'. (4895 ms elapsed)
-          Received 'addsub_unsigned_15359' from server 'localhost_2_2'. (7034 ms elapsed)
+          Received 'gt_leq_signed_15219_15876' from server 'localhost_2_6'. (2715 ms elapsed)
+          Received 'gt_leq_unsigned_412_15875' from server 'localhost_2_0'. (5262 ms elapsed)
+          Received 'addsub_unsigned_15359' from server 'localhost_2_4'. (7379 ms elapsed)
 Normal Structuring mode def=addsub_unsigned_15359
 Working on Hinst: CDN_PAS_CONNECTED_FFCi74
 [gig_analyze] should_ungroup = 0
@@ -6151,19 +6151,19 @@ Normal Structuring mode def=mux_ctl_1x_1033
         Distributing super-thread jobs: cmux_348 cmux csa_tree_ADD_TC_OP_group_2_791 csa_tree_ADD_TC_OP_group_2_778 add_unsigned_7
           Sending 'cmux_348' to server 'localhost_2_1'...
             Sent 'cmux_348' to server 'localhost_2_1'.
-          Sending 'cmux' to server 'localhost_2_0'...
-            Sent 'cmux' to server 'localhost_2_0'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_6'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_6'.
-          Sending 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_2'...
-            Sent 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_2'.
-          Sending 'add_unsigned_7' to server 'localhost_2_5'...
-            Sent 'add_unsigned_7' to server 'localhost_2_5'.
-          Received 'cmux_348' from server 'localhost_2_1'. (742 ms elapsed)
-          Received 'cmux' from server 'localhost_2_0'. (946 ms elapsed)
-          Received 'add_unsigned_7' from server 'localhost_2_5'. (4778 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_group_2_791' from server 'localhost_2_6'. (7151 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_group_2_778' from server 'localhost_2_2'. (7986 ms elapsed)
+          Sending 'cmux' to server 'localhost_2_5'...
+            Sent 'cmux' to server 'localhost_2_5'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_7'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_791' to server 'localhost_2_7'.
+          Sending 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_4'...
+            Sent 'csa_tree_ADD_TC_OP_group_2_778' to server 'localhost_2_4'.
+          Sending 'add_unsigned_7' to server 'localhost_2_0'...
+            Sent 'add_unsigned_7' to server 'localhost_2_0'.
+          Received 'cmux_348' from server 'localhost_2_1'. (939 ms elapsed)
+          Received 'cmux' from server 'localhost_2_5'. (1049 ms elapsed)
+          Received 'add_unsigned_7' from server 'localhost_2_0'. (5023 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_791' from server 'localhost_2_7'. (7609 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_group_2_778' from server 'localhost_2_4'. (8161 ms elapsed)
 Normal Structuring mode def=cb_part_1070
 TECH-DECOMP MODE def=cmux_348
 TECH-DECOMP MODE def=cmux
@@ -6203,33 +6203,31 @@ Normal Structuring mode def=cb_oseq
         Distributing super-thread jobs: cb_oseq_1066 mux_ctl_1x csa_tree_ADD_TC_OP_11_group_543 csa_tree_ADD_TC_OP_16_group_544 csa_tree_ADD_TC_OP_21_group_545 sub_signed imem increment_unsigned_14941_14943 increment_unsigned_15975_15977 add_signed add_signed_821
           Sending 'cb_oseq_1066' to server 'localhost_2_1'...
             Sent 'cb_oseq_1066' to server 'localhost_2_1'.
-          Sending 'mux_ctl_1x' to server 'localhost_2_0'...
-            Sent 'mux_ctl_1x' to server 'localhost_2_0'.
-          Sending 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_6'...
-            Sent 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_6'.
-          Sending 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_2'...
-            Sent 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_2'.
-          Sending 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_5'...
-            Sent 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_5'.
-          Sending 'sub_signed' to server 'localhost_2_7'...
-            Sent 'sub_signed' to server 'localhost_2_7'.
-          Sending 'imem' to server 'localhost_2_4'...
-            Sent 'imem' to server 'localhost_2_4'.
-          Sending 'increment_unsigned_14941_14943' to server 'localhost_2_3'...
-            Sent 'increment_unsigned_14941_14943' to server 'localhost_2_3'.
-          Received 'increment_unsigned_14941_14943' from server 'localhost_2_3'. (1889 ms elapsed)
+          Sending 'mux_ctl_1x' to server 'localhost_2_5'...
+            Sent 'mux_ctl_1x' to server 'localhost_2_5'.
+          Sending 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_7'...
+            Sent 'csa_tree_ADD_TC_OP_11_group_543' to server 'localhost_2_7'.
+          Sending 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_4'...
+            Sent 'csa_tree_ADD_TC_OP_16_group_544' to server 'localhost_2_4'.
+          Sending 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_0'...
+            Sent 'csa_tree_ADD_TC_OP_21_group_545' to server 'localhost_2_0'.
+          Sending 'sub_signed' to server 'localhost_2_6'...
+            Sent 'sub_signed' to server 'localhost_2_6'.
+          Sending 'imem' to server 'localhost_2_3'...
+            Sent 'imem' to server 'localhost_2_3'.
+          Sending 'increment_unsigned_14941_14943' to server 'localhost_2_2'...
+            Sent 'increment_unsigned_14941_14943' to server 'localhost_2_2'.
+          Received 'imem' from server 'localhost_2_3'. (2781 ms elapsed)
           Sending 'increment_unsigned_15975_15977' to server 'localhost_2_3'...
             Sent 'increment_unsigned_15975_15977' to server 'localhost_2_3'.
-          Received 'imem' from server 'localhost_2_4'. (2146 ms elapsed)
-          Sending 'add_signed' to server 'localhost_2_4'...
-            Sent 'add_signed' to server 'localhost_2_4'.
-          Received 'mux_ctl_1x' from server 'localhost_2_0'. (2939 ms elapsed)
-          Sending 'add_signed_821' to server 'localhost_2_0'...
-            Sent 'add_signed_821' to server 'localhost_2_0'.
-          Received 'add_signed' from server 'localhost_2_4'. (1892 ms elapsed)
-          Received 'sub_signed' from server 'localhost_2_7'. (4501 ms elapsed)
-          Received 'increment_unsigned_15975_15977' from server 'localhost_2_3'. (2620 ms elapsed)
-          Received 'cb_oseq_1066' from server 'localhost_2_1'. (5431 ms elapsed)
+          Received 'sub_signed' from server 'localhost_2_6'. (4447 ms elapsed)
+          Sending 'add_signed' to server 'localhost_2_6'...
+            Sent 'add_signed' to server 'localhost_2_6'.
+          Received 'increment_unsigned_14941_14943' from server 'localhost_2_2'. (4692 ms elapsed)
+          Sending 'add_signed_821' to server 'localhost_2_2'...
+            Sent 'add_signed_821' to server 'localhost_2_2'.
+          Received 'increment_unsigned_15975_15977' from server 'localhost_2_3'. (2280 ms elapsed)
+          Received 'cb_oseq_1066' from server 'localhost_2_1'. (5503 ms elapsed)
 Normal Structuring mode def=cb_oseq_1066
 Working on Hinst: CDN_PAS_CONNECTED_FFCi
 [gig_analyze] should_ungroup = 0
@@ -6251,6 +6249,7 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 
 INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
 
+          Received 'mux_ctl_1x' from server 'localhost_2_5'. (5589 ms elapsed)
 Normal Structuring mode def=mux_ctl_1x
 Working on Hinst: CDN_PAS_SKIP_FFC_0i
 [gig_analyze] should_ungroup = 0
@@ -6262,15 +6261,16 @@ Working on Hinst: CDN_PAS_SKIP_FFC_0i
 
 INFO: Identified hierarchy for CAS: hinst:iopt_partition/CDN_PAS_SKIP_FFC_0i
 
-          Received 'csa_tree_ADD_TC_OP_21_group_545' from server 'localhost_2_5'. (7038 ms elapsed)
-          Received 'add_signed_821' from server 'localhost_2_0'. (3878 ms elapsed)
-          Received 'csa_tree_ADD_TC_OP_11_group_543' from server 'localhost_2_6'. (9096 ms elapsed)
+          Received 'add_signed' from server 'localhost_2_6'. (2160 ms elapsed)
+          Received 'add_signed_821' from server 'localhost_2_2'. (2540 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_21_group_545' from server 'localhost_2_0'. (7395 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_11_group_543' from server 'localhost_2_7'. (8788 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_11_group_543
 Normal Structuring mode def=csa_tree_ADD_TC_OP_11_group
 Normal Structuring mode def=csa_tree_ADD_TC_OP_11_group
 Normal Structuring mode def=csa_tree_ADD_TC_OP_11_group
 Normal Structuring mode def=csa_tree_ADD_TC_OP_11_group
-          Received 'csa_tree_ADD_TC_OP_16_group_544' from server 'localhost_2_2'. (9207 ms elapsed)
+          Received 'csa_tree_ADD_TC_OP_16_group_544' from server 'localhost_2_4'. (8989 ms elapsed)
 Normal Structuring mode def=csa_tree_ADD_TC_OP_16_group_544
 Normal Structuring mode def=csa_tree_ADD_TC_OP_16_group
 Normal Structuring mode def=csa_tree_ADD_TC_OP_16_group
@@ -6330,34 +6330,34 @@ Target path end-point (Pin: u_cpu/regfile_inst/mem_reg[30][31]/D (SDFFRHQX1/D))
               Distributing super-thread jobs: mux_ctl_2x cb_seq_1065 cb_seq_1067
                 Sending 'mux_ctl_2x' to server 'localhost_2_1'...
                   Sent 'mux_ctl_2x' to server 'localhost_2_1'.
-                Sending 'cb_seq_1065' to server 'localhost_2_0'...
-                  Sent 'cb_seq_1065' to server 'localhost_2_0'.
-                Sending 'cb_seq_1067' to server 'localhost_2_6'...
-                  Sent 'cb_seq_1067' to server 'localhost_2_6'.
-                Received 'mux_ctl_2x' from server 'localhost_2_1'. (480 ms elapsed)
-                Received 'cb_seq_1067' from server 'localhost_2_6'. (406 ms elapsed)
-                Received 'cb_seq_1065' from server 'localhost_2_0'. (513 ms elapsed)
+                Sending 'cb_seq_1065' to server 'localhost_2_5'...
+                  Sent 'cb_seq_1065' to server 'localhost_2_5'.
+                Sending 'cb_seq_1067' to server 'localhost_2_7'...
+                  Sent 'cb_seq_1067' to server 'localhost_2_7'.
+                Received 'mux_ctl_2x' from server 'localhost_2_1'. (501 ms elapsed)
+                Received 'cb_seq_1067' from server 'localhost_2_7'. (421 ms elapsed)
+                Received 'cb_seq_1065' from server 'localhost_2_5'. (534 ms elapsed)
               Distributing super-thread jobs: cb_part_1073
                 Sending 'cb_part_1073' to server 'localhost_2_1'...
                   Sent 'cb_part_1073' to server 'localhost_2_1'.
-                Received 'cb_part_1073' from server 'localhost_2_1'. (186 ms elapsed)
+                Received 'cb_part_1073' from server 'localhost_2_1'. (192 ms elapsed)
               Distributing super-thread jobs: cb_part_1071
                 Sending 'cb_part_1071' to server 'localhost_2_1'...
                   Sent 'cb_part_1071' to server 'localhost_2_1'.
-                Received 'cb_part_1071' from server 'localhost_2_1'. (204 ms elapsed)
+                Received 'cb_part_1071' from server 'localhost_2_1'. (206 ms elapsed)
               Distributing super-thread jobs: cb_oseq_1066 cmux_348 cmux mux_ctl_1x
                 Sending 'cb_oseq_1066' to server 'localhost_2_1'...
                   Sent 'cb_oseq_1066' to server 'localhost_2_1'.
-                Sending 'cmux_348' to server 'localhost_2_0'...
-                  Sent 'cmux_348' to server 'localhost_2_0'.
-                Sending 'cmux' to server 'localhost_2_6'...
-                  Sent 'cmux' to server 'localhost_2_6'.
-                Sending 'mux_ctl_1x' to server 'localhost_2_2'...
-                  Sent 'mux_ctl_1x' to server 'localhost_2_2'.
-                Received 'cmux_348' from server 'localhost_2_0'. (243 ms elapsed)
-                Received 'cmux' from server 'localhost_2_6'. (197 ms elapsed)
-                Received 'mux_ctl_1x' from server 'localhost_2_2'. (190 ms elapsed)
-                Received 'cb_oseq_1066' from server 'localhost_2_1'. (471 ms elapsed)
+                Sending 'cmux_348' to server 'localhost_2_5'...
+                  Sent 'cmux_348' to server 'localhost_2_5'.
+                Sending 'cmux' to server 'localhost_2_7'...
+                  Sent 'cmux' to server 'localhost_2_7'.
+                Sending 'mux_ctl_1x' to server 'localhost_2_4'...
+                  Sent 'mux_ctl_1x' to server 'localhost_2_4'.
+                Received 'cmux_348' from server 'localhost_2_5'. (237 ms elapsed)
+                Received 'cmux' from server 'localhost_2_7'. (234 ms elapsed)
+                Received 'mux_ctl_1x' from server 'localhost_2_4'. (193 ms elapsed)
+                Received 'cb_oseq_1066' from server 'localhost_2_1'. (470 ms elapsed)
 ==================================
 Stage : global_incr_map 
 ==================================
@@ -6389,20 +6389,20 @@ Operation                   Area   Slacks
 +-----------+-----------------------------+-----+----------------------+---------------------------+
 |   Host    |           Machine           | CPU | Physical Memory (MB) | Peak Physical Memory (MB) |
 +-----------+-----------------------------+-----+----------------------+---------------------------+
-| localhost | cademics-cepedi.localdomain |  8  |        2271.4        |          2271.4           |
+| localhost | cademics-cepedi.localdomain |  8  |        2277.5        |          2277.5           |
 +-----------+-----------------------------+-----+----------------------+---------------------------+
 
 +---------------+----------------------+---------------------------+
 |    Server     | Physical Memory (MB) | Peak Physical Memory (MB) |
 +---------------+----------------------+---------------------------+
-| localhost_2_4 |      190.4 [1]       |          [1] [2]          |
-| localhost_2_7 |      192.3 [1]       |          [1] [2]          |
-| localhost_2_6 |      238.6 [1]       |          [1] [2]          |
-| localhost_2_0 |    1734.4 [3] [4]    |        [3] [2] [4]        |
-| localhost_2_1 |      252.8 [1]       |          [1] [2]          |
-| localhost_2_3 |      188.3 [1]       |          [1] [2]          |
-| localhost_2_5 |      213.6 [1]       |          [1] [2]          |
-| localhost_2_2 |      235.5 [1]       |          [1] [2]          |
+| localhost_2_2 |      190.6 [1]       |          [1] [2]          |
+| localhost_2_4 |      236.5 [1]       |          [1] [2]          |
+| localhost_2_7 |      239.5 [1]       |          [1] [2]          |
+| localhost_2_1 |      253.2 [1]       |          [1] [2]          |
+| localhost_2_3 |      191.7 [1]       |          [1] [2]          |
+| localhost_2_6 |      192.6 [1]       |          [1] [2]          |
+| localhost_2_5 |      223.9 [1]       |          [1] [2]          |
+| localhost_2_0 |    1742.8 [3] [4]    |        [3] [2] [4]        |
 +---------------+----------------------+---------------------------+
 [1] Memory is included in parent localhost_2_0.
 [2] Peak physical memory is not available for forked background servers.
@@ -6427,22 +6427,22 @@ State Retention instances           0          0.0
 --------------------------------------------------
 
 INFO: skipping constant propagation
-PBS_Techmap-Global Mapping - Elapsed_Time 139, CPU_Time 109.06717400000002
+PBS_Techmap-Global Mapping - Elapsed_Time 144, CPU_Time 115.08821500000002
 stamp 'PBS_Techmap-Global Mapping' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  54.1( 55.3) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  53.5( 54.9) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.4(  0.3) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.3) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   1.2(  0.9) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   1.1(  0.9) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.4(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:24(00:05:34) |  00:01:50(00:02:19) |  44.4( 43.4) |   19:00:14 (Dec10) |   1.49 GB | PBS_Techmap-Global Mapping
+ 00:04:33(00:05:42) |  00:01:55(00:02:24) |  45.0( 43.9) |   14:17:06 (Dec11) |   1.80 GB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -6453,16 +6453,16 @@ Advanced structuring report (syn_map):
 |------------------------------------------------------------------------------------+----------------------+----------------------+-----------------+--------------------------------|
 | Name                                                                       | Tag   | #nodes | #and | #lvl | #nodes | #and | #lvl | Acc | Time      | Netlist ID                     | 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-| cb_seq_1065                                                                | CONDE |  18840 |  254 |   81 |  18827 |  241 |    8 | Y   |      6.59 | cb_seq_1065                    | 
-| mux_ctl_2x                                                                 | CONDE |  17371 |   50 |  157 |  17369 |   48 |    3 | Y   |      4.25 |                                |
-| cb_oseq_1066                                                               | CONDE |   7717 |   36 |   49 |   7713 |   32 |    4 | Y   |      2.38 | cb_oseq_1066                   | 
-| cb_seq_1067                                                                | CONDE |   4851 | 1714 |   90 |   4666 | 1529 |   40 | Y   |     11.31 | cb_seq_1067                    | 
+| cb_seq_1065                                                                | CONDE |  18840 |  254 |   81 |  18827 |  241 |    8 | Y   |      6.97 | cb_seq_1065                    | 
+| mux_ctl_2x                                                                 | CONDE |  17371 |   50 |  157 |  17369 |   48 |    3 | Y   |      4.37 |                                |
+| cb_oseq_1066                                                               | CONDE |   7717 |   36 |   49 |   7713 |   32 |    4 | Y   |      2.48 | cb_oseq_1066                   | 
+| cb_seq_1067                                                                | CONDE |   4851 | 1714 |   90 |   4666 | 1529 |   40 | Y   |     11.54 | cb_seq_1067                    | 
 | mux_ctl_1x                                                                 | CONDE |   2662 |   33 |   43 |   2653 |   24 |    2 | Y   |      1.23 |                                |
-| cb_part_1071                                                               | CONDE |   1792 |  174 |  107 |   1728 |  110 |    2 | Y   |      0.77 | cb_part_1071                   | 
-| cb_part_1073                                                               | CONDE |   1723 |  255 |   89 |   1715 |  247 |    8 | Y   |      1.12 | cb_part_1073                   | 
+| cb_part_1071                                                               | CONDE |   1792 |  174 |  107 |   1728 |  110 |    2 | Y   |      0.87 | cb_part_1071                   | 
+| cb_part_1073                                                               | CONDE |   1723 |  255 |   89 |   1715 |  247 |    8 | Y   |      1.16 | cb_part_1073                   | 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Number of filtered rows: 44
-Runtime accepts/rejects/total =    30.92 /     5.49 /    36.41
+Runtime accepts/rejects/total =    31.89 /     5.78 /    37.68
 Accepts/rejects/total = 13 / 38 / 51
 Sum of reduced nodes/levels = 337 / 773
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -6470,16 +6470,16 @@ Sum of reduced nodes/levels = 337 / 773
 |------------------------------------------------------------------------------------+----------------------+----------------------+-----------------+--------------------------------|
 | Name                                                                       | Tag   | #nodes | #and | #lvl | #nodes | #and | #lvl | Acc | Time      | Netlist ID                     | 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-| cb_seq_1065                                                                | REIFI |  18835 |  249 |   81 |  18827 |  241 |    8 | Y   |      6.18 | cb_seq_1065                    | 
-| mux_ctl_2x                                                                 | REIFI |  17371 |   50 |  157 |  17369 |   48 |    3 | Y   |      4.24 | mux_ctl_2x                     | 
-| cb_oseq_1066                                                               | REIFI |   7717 |   36 |   47 |   7713 |   32 |    4 | Y   |      2.68 | cb_oseq_1066                   | 
-| cb_seq_1067                                                                | REIFI |   4820 | 1683 |   90 |   4663 | 1526 |   42 | Y   |      8.60 | cb_seq_1067                    | 
-| mux_ctl_1x                                                                 | REIFI |   3549 |   24 |   39 |   3549 |   24 |    2 | N   |      1.24 | mux_ctl_1x                     | 
-| cb_part_1073                                                               | REIFI |   2059 |  256 |   87 |   2050 |  247 |    8 | Y   |      1.19 | cb_part_1073                   | 
-| cb_part_1071                                                               | REIFI |    868 |  636 |  106 |    794 |  562 |    9 | Y   |      4.68 | cb_part_1071                   | 
+| cb_seq_1065                                                                | REIFI |  18835 |  249 |   81 |  18827 |  241 |    8 | Y   |      6.70 | cb_seq_1065                    | 
+| mux_ctl_2x                                                                 | REIFI |  17371 |   50 |  157 |  17369 |   48 |    3 | Y   |      4.43 | mux_ctl_2x                     | 
+| cb_oseq_1066                                                               | REIFI |   7717 |   36 |   47 |   7713 |   32 |    4 | Y   |      2.61 | cb_oseq_1066                   | 
+| cb_seq_1067                                                                | REIFI |   4820 | 1683 |   90 |   4663 | 1526 |   42 | Y   |      9.47 | cb_seq_1067                    | 
+| mux_ctl_1x                                                                 | REIFI |   3549 |   24 |   39 |   3549 |   24 |    2 | N   |      1.26 | mux_ctl_1x                     | 
+| cb_part_1073                                                               | REIFI |   2059 |  256 |   87 |   2050 |  247 |    8 | Y   |      1.27 | cb_part_1073                   | 
+| cb_part_1071                                                               | REIFI |    868 |  636 |  106 |    794 |  562 |    9 | Y   |      4.90 | cb_part_1071                   | 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Number of filtered rows: 44
-Runtime accepts/rejects/total =    34.37 /     6.15 /    40.53
+Runtime accepts/rejects/total =    36.61 /     6.31 /    42.92
 Accepts/rejects/total = 14 / 37 / 51
 Sum of reduced nodes/levels = 521 / 860
 Info    : Wrote formal verification information. [CFM-5]
@@ -6488,48 +6488,48 @@ Info    : Existing dofile found. Copied as fv/syn_top_ARRAY_SIZE4/rtl_to_fv_map.
 Info    : Wrote dofile. [CFM-1]
         : Dofile is 'fv/syn_top_ARRAY_SIZE4/rtl_to_fv_map.do'.
         : RTL names flow is enabled.
-PBS_TechMap-Datapath Postmap Operations - Elapsed_Time 6, CPU_Time 5.881621999999993
+PBS_TechMap-Datapath Postmap Operations - Elapsed_Time 6, CPU_Time 5.8899450000000115
 stamp 'PBS_TechMap-Datapath Postmap Operations' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  52.8( 54.3) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  52.3( 53.9) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.4(  0.3) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.3) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   1.1(  0.9) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   1.1(  0.9) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.4(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:24(00:05:34) |  00:01:50(00:02:19) |  43.3( 42.6) |   19:00:14 (Dec10) |   1.49 GB | PBS_Techmap-Global Mapping
+ 00:04:33(00:05:42) |  00:01:55(00:02:24) |  43.9( 43.1) |   14:17:06 (Dec11) |   1.80 GB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:29(00:05:40) |  00:00:05(00:00:06) |   2.3(  1.8) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Datapath Postmap Operations
+ 00:04:38(00:05:48) |  00:00:05(00:00:06) |   2.2(  1.8) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
 Info: CPU time includes time of parent + longest thread
-PBS_TechMap-Postmap HBO Optimizations - Elapsed_Time 0, CPU_Time 0.883104000000003
+PBS_TechMap-Postmap HBO Optimizations - Elapsed_Time 0, CPU_Time -0.13695100000006732
 stamp 'PBS_TechMap-Postmap HBO Optimizations' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  52.6( 54.3) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  52.4( 53.9) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.4(  0.3) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.3) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   1.1(  0.9) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   1.1(  0.9) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.4(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:24(00:05:34) |  00:01:50(00:02:19) |  43.2( 42.6) |   19:00:14 (Dec10) |   1.49 GB | PBS_Techmap-Global Mapping
+ 00:04:33(00:05:42) |  00:01:55(00:02:24) |  44.0( 43.1) |   14:17:06 (Dec11) |   1.80 GB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:29(00:05:40) |  00:00:05(00:00:06) |   2.3(  1.8) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Datapath Postmap Operations
+ 00:04:38(00:05:48) |  00:00:05(00:00:06) |   2.2(  1.8) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:40) |  00:00:00(00:00:00) |   0.3(  0.0) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Postmap HBO Optimizations
+ 00:04:38(00:05:48) |  00:00:00(00:00:00) |  -0.1(  0.0) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -6537,28 +6537,28 @@ Info: CPU time includes time of parent + longest thread
  Doing ConstProp on design:syn_top_ARRAY_SIZE4 ... 
 
 Time taken by ConstProp Step: 00:00:01
-PBS_TechMap-Postmap Clock Gating - Elapsed_Time 1, CPU_Time 0.0
+PBS_TechMap-Postmap Clock Gating - Elapsed_Time 1, CPU_Time 1.0
 stamp 'PBS_TechMap-Postmap Clock Gating' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  52.6( 54.1) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  52.2( 53.7) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.4(  0.3) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.3) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   1.1(  0.9) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   1.1(  0.9) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.4(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:24(00:05:34) |  00:01:50(00:02:19) |  43.2( 42.5) |   19:00:14 (Dec10) |   1.49 GB | PBS_Techmap-Global Mapping
+ 00:04:33(00:05:42) |  00:01:55(00:02:24) |  43.8( 43.0) |   14:17:06 (Dec11) |   1.80 GB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:29(00:05:40) |  00:00:05(00:00:06) |   2.3(  1.8) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Datapath Postmap Operations
+ 00:04:38(00:05:48) |  00:00:05(00:00:06) |   2.2(  1.8) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:40) |  00:00:00(00:00:00) |   0.3(  0.0) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Postmap HBO Optimizations
+ 00:04:38(00:05:48) |  00:00:00(00:00:00) |  -0.1(  0.0) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:41) |  00:00:00(00:00:01) |   0.0(  0.3) |   19:00:21 (Dec10) |   1.48 GB | PBS_TechMap-Postmap Clock Gating
+ 00:04:39(00:05:49) |  00:00:01(00:00:01) |   0.4(  0.3) |   14:17:13 (Dec11) |   1.49 GB | PBS_TechMap-Postmap Clock Gating
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -6618,30 +6618,30 @@ Operation                   Area   Slacks      Slack    Trans      Cap
         setup_dn         0  (        0 /        0 )  0.00
         mb_split         0  (        0 /        0 )  0.00
 
-PBS_TechMap-Postmap Cleanup - Elapsed_Time 1, CPU_Time 0.8951589999999783
+PBS_TechMap-Postmap Cleanup - Elapsed_Time 1, CPU_Time 0.8887180000000399
 stamp 'PBS_TechMap-Postmap Cleanup' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  52.5( 54.0) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  52.0( 53.6) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.4(  0.3) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.3) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   1.1(  0.9) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   1.1(  0.9) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.4(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:24(00:05:34) |  00:01:50(00:02:19) |  43.0( 42.4) |   19:00:14 (Dec10) |   1.49 GB | PBS_Techmap-Global Mapping
+ 00:04:33(00:05:42) |  00:01:55(00:02:24) |  43.6( 42.9) |   14:17:06 (Dec11) |   1.80 GB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:29(00:05:40) |  00:00:05(00:00:06) |   2.3(  1.8) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Datapath Postmap Operations
+ 00:04:38(00:05:48) |  00:00:05(00:00:06) |   2.2(  1.8) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:40) |  00:00:00(00:00:00) |   0.3(  0.0) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Postmap HBO Optimizations
+ 00:04:38(00:05:48) |  00:00:00(00:00:00) |  -0.1(  0.0) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:41) |  00:00:00(00:00:01) |   0.0(  0.3) |   19:00:21 (Dec10) |   1.48 GB | PBS_TechMap-Postmap Clock Gating
+ 00:04:39(00:05:49) |  00:00:01(00:00:01) |   0.4(  0.3) |   14:17:13 (Dec11) |   1.49 GB | PBS_TechMap-Postmap Clock Gating
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:31(00:05:42) |  00:00:00(00:00:01) |   0.3(  0.3) |   19:00:22 (Dec10) |   1.48 GB | PBS_TechMap-Postmap Cleanup
+ 00:04:40(00:05:50) |  00:00:00(00:00:01) |   0.3(  0.3) |   14:17:14 (Dec11) |   1.49 GB | PBS_TechMap-Postmap Cleanup
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -6651,27 +6651,27 @@ stamp 'PBS_Techmap-Post_MBCI' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:16(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:54:54 (Dec10) |  895.3 MB | PBS_Generic-Start
+ 00:00:17(00:00:14) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:11:38 (Dec11) |  881.2 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:30(00:03:11) |  00:02:14(00:02:57) |  52.5( 54.0) |   18:57:51 (Dec10) |   1.57 GB | PBS_Generic_Opt-Post
+ 00:02:34(00:03:14) |  00:02:17(00:03:00) |  52.0( 53.6) |   14:14:38 (Dec11) |   1.56 GB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:31(00:03:12) |  00:00:01(00:00:01) |   0.4(  0.3) |   18:57:52 (Dec10) |   1.57 GB | PBS_Generic-Postgen HBO Optimizations
+ 00:02:34(00:03:15) |  00:00:00(00:00:01) |   0.0(  0.3) |   14:14:39 (Dec11) |   1.56 GB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:02(00:00:03) |   1.1(  0.9) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Start
+ 00:02:36(00:03:18) |  00:00:02(00:00:03) |   1.1(  0.9) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:02:34(00:03:15) |  00:00:00(00:00:00) |   0.0(  0.0) |   18:57:55 (Dec10) |   1.49 GB | PBS_TechMap-Premap HBO Optimizations
+ 00:02:37(00:03:18) |  00:00:01(00:00:00) |   0.4(  0.0) |   14:14:42 (Dec11) |   1.56 GB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:24(00:05:34) |  00:01:50(00:02:19) |  43.0( 42.4) |   19:00:14 (Dec10) |   1.49 GB | PBS_Techmap-Global Mapping
+ 00:04:33(00:05:42) |  00:01:55(00:02:24) |  43.6( 42.9) |   14:17:06 (Dec11) |   1.80 GB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:29(00:05:40) |  00:00:05(00:00:06) |   2.3(  1.8) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Datapath Postmap Operations
+ 00:04:38(00:05:48) |  00:00:05(00:00:06) |   2.2(  1.8) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:40) |  00:00:00(00:00:00) |   0.3(  0.0) |   19:00:20 (Dec10) |   1.48 GB | PBS_TechMap-Postmap HBO Optimizations
+ 00:04:38(00:05:48) |  00:00:00(00:00:00) |  -0.1(  0.0) |   14:17:12 (Dec11) |   1.49 GB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:30(00:05:41) |  00:00:00(00:00:01) |   0.0(  0.3) |   19:00:21 (Dec10) |   1.48 GB | PBS_TechMap-Postmap Clock Gating
+ 00:04:39(00:05:49) |  00:00:01(00:00:01) |   0.4(  0.3) |   14:17:13 (Dec11) |   1.49 GB | PBS_TechMap-Postmap Clock Gating
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:31(00:05:42) |  00:00:00(00:00:01) |   0.3(  0.3) |   19:00:22 (Dec10) |   1.48 GB | PBS_TechMap-Postmap Cleanup
+ 00:04:40(00:05:50) |  00:00:00(00:00:01) |   0.3(  0.3) |   14:17:14 (Dec11) |   1.49 GB | PBS_TechMap-Postmap Cleanup
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:04:31(00:05:42) |  00:00:00(00:00:00) |   0.0(  0.0) |   19:00:22 (Dec10) |   1.48 GB | PBS_Techmap-Post_MBCI
+ 00:04:40(00:05:50) |  00:00:00(00:00:00) |   0.0(  0.0) |   14:17:14 (Dec11) |   1.49 GB | PBS_Techmap-Post_MBCI
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -6681,9 +6681,9 @@ Info: CPU time includes time of parent + longest thread
 ##>----------------------------------------------------------------------------------------
 ##>STEP                           Elapsed       WNS       TNS     Insts      Area    Memory
 ##>----------------------------------------------------------------------------------------
-##>M:Initial                            0         -         -     38625    125982      1491
+##>M:Initial                            1         -         -     38625    125982      1556
 ##>M:Early Clock Gating                 0         -         -         -         -         -
-##>M:Pre Cleanup                        0         -         -     38625    125982      1491
+##>M:Pre Cleanup                        0         -         -     38625    125982      1556
 ##>M:Setup                              0         -         -         -         -         -
 ##>M:Launch ST                          0         -         -         -         -         -
 ##>M:Design Partition                   0         -         -         -         -         -
@@ -6697,16 +6697,16 @@ Info: CPU time includes time of parent + longest thread
 ##>M:Timer                              0         -         -         -         -         -
 ##>M:Assembly                           0         -         -         -         -         -
 ##>M:DFT                                0         -         -         -         -         -
-##>M:DP Operations                      6         -         -     13033     44180      1484
-##>M:Const Prop                         0       156         0     13033     44180      1484
-##>M:Cleanup                            1       156         0     13033     44174      1484
-##>M:MBCI                               0         -         -     13033     44174      1484
+##>M:DP Operations                      6         -         -     13033     44180      1493
+##>M:Const Prop                         0       156         0     13033     44180      1493
+##>M:Cleanup                            1       156         0     13033     44174      1493
+##>M:MBCI                               0         -         -     13033     44174      1493
 ##>M:PostGen Opt                        0         -         -         -         -         -
 ##>M:Const Gate Removal                 0         -         -         -         -         -
 ##>M:Early Clock Gating Cleanup         0         -         -         -         -         -
-##>M:Misc                             140
+##>M:Misc                             145
 ##>----------------------------------------------------------------------------------------
-##>Total Elapsed                      147
+##>Total Elapsed                      153
 ##>========================================================================================
 Info    : Done mapping. [SYNTH-5]
         : Done mapping 'syn_top_ARRAY_SIZE4'.
@@ -6839,14 +6839,14 @@ Operation                   Area   Slacks      Slack    Trans      Cap
 -----------------------------------------------------------
            undup         4  (        4 /        4 )  0.06
          rem_buf        18  (       16 /       16 )  0.04
-         rem_inv        18  (        6 /        6 )  0.10
+         rem_inv        18  (        6 /        6 )  0.11
         merge_bi        66  (       58 /       58 )  0.27
-      rem_inv_qb       267  (       20 /       20 )  0.78
+      rem_inv_qb       267  (       20 /       20 )  0.85
         io_phase        71  (       11 /       13 )  0.19
        gate_comp       295  (       53 /       53 )  1.30
-       gcomp_mog        25  (        5 /        5 )  0.23
-       glob_area        76  (        8 /       76 )  0.76
-       area_down       137  (       10 /       10 )  1.06
+       gcomp_mog        25  (        5 /        5 )  0.24
+       glob_area        76  (        8 /       76 )  0.79
+       area_down       137  (       10 /       10 )  1.09
       size_n_buf         1  (        0 /        0 )  0.08
   gate_deco_area         0  (        0 /        0 )  0.01
          rem_buf         2  (        0 /        0 )  0.00
@@ -6939,10 +6939,10 @@ Operation                   Area   Slacks      Slack    Trans      Cap
         merge_bi         9  (        1 /        1 )  0.04
       rem_inv_qb         0  (        0 /        0 )  0.00
         io_phase        60  (        0 /        0 )  0.05
-       gate_comp       242  (        0 /        0 )  0.83
-       gcomp_mog        20  (        0 /        0 )  0.19
-       glob_area        50  (        0 /       50 )  0.55
-       area_down       135  (        0 /        0 )  0.82
+       gate_comp       242  (        0 /        0 )  0.89
+       gcomp_mog        20  (        0 /        0 )  0.20
+       glob_area        50  (        0 /       50 )  0.56
+       area_down       135  (        0 /        0 )  0.84
       size_n_buf         0  (        0 /        0 )  0.06
   gate_deco_area         0  (        0 /        0 )  0.00
 
@@ -6983,9 +6983,12 @@ ENABLED NEW REPORT GATE CMD
 @file(genus_script.tcl) 65: report_timing -max_paths 10                 > $REP_DIR/report_timing_max_paths_10.rpt
 @file(genus_script.tcl) 66: report_timing -to   [get_ports dmem_addr*]  > $REP_DIR/report_timing_to_dmem_addr.rpt
 @file(genus_script.tcl) 67: report_timing -from [get_ports dmem_rdata*] > $REP_DIR/report_timing_from_dmem_rdata.rpt
-@file(genus_script.tcl) 68: report_timing_summary                       > $REP_DIR/summary.rpt
-@file(genus_script.tcl) 69: report_qor                                  > $REP_DIR/report_qor.rpt
-@file(genus_script.tcl) 70: report_power                                > $REP_DIR/report_power.rpt
+@file(genus_script.tcl) 68: report_timing -from [all_registers] -to [all_registers] -max_paths 10 > $REP_DIR/report_timing_reg2reg.rpt
+@file(genus_script.tcl) 69: report_timing -to [get_cells -hierarchical acc_reg*] -max_paths 5 > $REP_DIR/report_timing_mac.rpt
+@file(genus_script.tcl) 70: report_timing -to [get_ports memb_wdata*]            -max_paths 5 > $REP_DIR/report_timing_leitura_c.rpt
+@file(genus_script.tcl) 71: report_timing_summary                       > $REP_DIR/summary.rpt
+@file(genus_script.tcl) 72: report_qor                                  > $REP_DIR/report_qor.rpt
+@file(genus_script.tcl) 73: report_power                                > $REP_DIR/report_power.rpt
 Info    : Joules engine is used. [RPT-16]
         : Joules engine is being used for the command report_power.
 Info   : ACTP-0001 [ACTPInfo] Activity propagation started for stim#0 netlist
@@ -7007,21 +7010,23 @@ Info   : PWRA-0002 Finished power computation.
 Info   : PWRA-0007 [PwrInfo] Completed successfully.
        : Info=6, Warn=0, Error=0, Fatal=0
 Output file: ../reports/s4_T10/report_power.rpt
-@file(genus_script.tcl) 72: write_hdl > $REP_DIR/design_syn.v
-@file(genus_script.tcl) 73: write_sdc > $REP_DIR/design_syn.sdc
+@file(genus_script.tcl) 75: write_db -to_file $REP_DIR/design.db
+Finished exporting design database to file '../reports/s4_T10/design.db' for 'syn_top_ARRAY_SIZE4' (command execution time mm:ss cpu = 00:01, real = 00:01).
+@file(genus_script.tcl) 76: write_hdl > $REP_DIR/design_syn.v
+@file(genus_script.tcl) 77: write_sdc > $REP_DIR/design_syn.sdc
 Finished SDC export (command execution time mm:ss (real) = 00:00).
-@file(genus_script.tcl) 75: set f [open $REP_DIR/tempo_sintese.txt w]
-@file(genus_script.tcl) 76: puts $f "PERIOD:        ${PERIOD} ns"
-@file(genus_script.tcl) 77: puts $f "ARRAY_SIZE:    ${ARRAY_SIZE}"
-@file(genus_script.tcl) 78: puts $f "syn_generic:   [expr {$t1 - $t0}] s"
-@file(genus_script.tcl) 79: puts $f "syn_map:       [expr {$t2 - $t1}] s"
-@file(genus_script.tcl) 80: puts $f "syn_opt:       [expr {$t3 - $t2}] s"
-@file(genus_script.tcl) 81: puts $f "total:         [expr {$t3 - $t0}] s"
-@file(genus_script.tcl) 82: close $f
-@file(genus_script.tcl) 84: exit
+@file(genus_script.tcl) 79: set f [open $REP_DIR/tempo_sintese.txt w]
+@file(genus_script.tcl) 80: puts $f "PERIOD:        ${PERIOD} ns"
+@file(genus_script.tcl) 81: puts $f "ARRAY_SIZE:    ${ARRAY_SIZE}"
+@file(genus_script.tcl) 82: puts $f "syn_generic:   [expr {$t1 - $t0}] s"
+@file(genus_script.tcl) 83: puts $f "syn_map:       [expr {$t2 - $t1}] s"
+@file(genus_script.tcl) 84: puts $f "syn_opt:       [expr {$t3 - $t2}] s"
+@file(genus_script.tcl) 85: puts $f "total:         [expr {$t3 - $t0}] s"
+@file(genus_script.tcl) 86: close $f
+@file(genus_script.tcl) 88: exit
 
 Lic Summary:
-[19:00:34.430233] Cdslmd servers: ip-10-0-0-94
-[19:00:34.954539] Feature usage summary:
-[19:00:34.954539] Genus_Synthesis  
+[14:17:29.089203] Cdslmd servers: ip-10-0-0-94
+[14:17:29.613513] Feature usage summary:
+[14:17:29.613514] Genus_Synthesis  
 Normal exit.
