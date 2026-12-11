@@ -166,6 +166,19 @@ python model/matmul_tiled.py --m 16 --n 16 --k 16 --s 4 --out vetores   # gera v
 
 (`BUF_DEPTH = 16`; contagem apenas da malha, sem o tempo de transferência do DMA.)
 
+## Síntese
+
+A síntese no Genus (gsclib045, 45 nm) cobre a CPU com a ROM do firmware, o DMA e o acelerador,
+com a memória de dados modelada como macro SRAM externa, para `ARRAY_SIZE` = 2, 4 e 8:
+
+| | S = 2 | S = 4 | S = 8 |
+|---|---|---|---|
+| Área (T = 10 ns) | 28 331 µm² | 44 029 µm² | 98 061 µm² |
+| Frequência do sistema | 208 MHz | 211 MHz | 210 MHz |
+| Ciclos (8 × 8 × 24) | 3 681 | 1 769 | 891 |
+
+Scripts, restrições, como rodar, decisões e relatórios em **[`syn/README.md`](syn/README.md)**.
+
 ## Como gerar o .hex a partir do Assembly
 
 ```sh
