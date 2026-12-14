@@ -217,6 +217,34 @@ já está disponível e o byte correspondente é gravado no buffer.
 **Clear apenas no primeiro pedaço.** `acc_clear = (k0 = 0)`: a primeira passagem de cada
 bloco zera os acumuladores, e as seguintes somam sobre o resultado parcial (tiling em K).
 
+### Restrições de uso
+
+**M e N múltiplos de `S`; K qualquer a partir de 1.** É uma pré-condição de quem programa o
+DMA (ver [especificação](especificacao.md)): o hardware não a verifica nem sinaliza erro.
+
+- **K** não tem restrição porque o último pedaço pode ser menor que o buffer
+  (`klen` de 1 a `D`). Os testes com K = 17 e K = 33 exercitam esse caso.
+- **M e N** precisam formar blocos de C completos, porque o DMA não faz zero-padding nem
+  escrita condicional: os contadores andam de `S` em `S` e cada bloco sempre carrega `S`
+  linhas de A, `S` colunas de B e grava `S²` elementos de C.
+
+Se a regra for violada, a FSM ainda termina (com ⌈M/S⌉ × ⌈N/S⌉ blocos), mas o resultado é
+inválido:
+
+| Dimensão | Na carga | Na gravação de C |
+|---|---|---|
+| M não múltiplo | lê linhas de A além do fim da matriz | grava linhas além do fim de C; como `memb_addr` usa só os bits `[11:2]`, pode dar a volta e atingir o início da memória |
+| N não múltiplo | a coluna além de N cai na linha seguinte de B | a coluna além de N cai na linha seguinte de C e sobrescreve elementos válidos já gravados |
+
+No ambiente UVM a regra é garantida pelo estímulo: a sequência aleatória restringe
+`(M % array_size) == 0` e `(N % array_size) == 0` (`soc_sequences.sv`), e a cobertura ignora
+as combinações inválidas (`soc_coverage.sv`). A assertion AST-05 (DMA só escreve dentro de
+C) detectaria as escritas além do fim de C, mas não as sobrescritas dentro dela; essas
+apareceriam no scoreboard.
+
+Para aceitar M e N quaisquer, bastaria: na carga, gravar 0 no buffer quando `ti+b ≥ DIM_M`
+ou `tj+b ≥ DIM_N`; no `ST_C`, ativar `memb_we` só quando `ti+r < DIM_M` e `tj+c < DIM_N`.
+
 ### Desempenho
 
 Pela estrutura da FSM, o número de ciclos de uma operação é:

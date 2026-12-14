@@ -115,7 +115,7 @@ resultado. Escrito em Python puro (sem bibliotecas externas).
 | Elementos de C | inteiros de 32 bits com sinal (int32), um por palavra |
 | Malha sistólica | `ARRAY_SIZE × ARRAY_SIZE` MACs, *output-stationary* |
 | Tiling | C dividido em blocos `ARRAY_SIZE × ARRAY_SIZE`; K percorrido em blocos de `BUF_DEPTH` |
-| Dimensões | M, N e K múltiplos de `ARRAY_SIZE` |
+| Dimensões | M e N múltiplos de `ARRAY_SIZE`; K qualquer a partir de 1 |
 
 ### Três níveis de modelo
 
