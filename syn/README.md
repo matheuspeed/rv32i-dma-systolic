@@ -160,7 +160,7 @@ genus -execute "set DMEM_KB 1" -f ../scripts/genus_dmem.tcl -log genus_dmem_1k.l
 | RAM com flip-flops | Área | Leitura (a → rd) | Síntese |
 |---|---|---|---|
 | 1 KB (medido) | 104 534 µm² (41 121 células) | 3,57 ns | 53 min, ~1,9 GB de memória |
-| 4 KB | ~420 000 µm² (projetado) | — | não terminou: excedeu os 7,7 GB do WSL |
+| 4 KB | ~420 000 µm² (projetado) | — | não terminou: excedeu os 7,7 GB disponíveis no WSL (limite padrão de 50% dos 16 GB do computador) |
 | SRAM dual-port de 4 KB (estimada) | ~25 000–50 000 µm² | ~0,5–1 ns | — |
 
 A RAM de 1 KB com flip-flops já tem 2,2 vezes a área do sistema inteiro com S = 4 a 200 MHz. A estimativa
