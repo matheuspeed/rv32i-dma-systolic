@@ -165,4 +165,6 @@ genus -execute "set DMEM_KB 1" -f ../scripts/genus_dmem.tcl -log genus_dmem_1k.l
 
 A RAM de 1 KB com flip-flops já tem 2,2 vezes a área do sistema inteiro com S = 4 a 200 MHz. A estimativa
 da SRAM parte de uma célula de 6 transistores de 0,346 µm² em 45 nm, com fator 1,3 para a
-célula de duas portas e a periferia ocupando 40% a 60% da macro.
+célula de duas portas e a periferia ocupando 40% a 60% da macro: 32 768 bits × 0,45 µm² ≈
+14 700 µm² de array, ou 25 000 a 37 000 µm² com a periferia. O limite de 50 000 µm² inclui uma
+margem de ~1,35× para uma célula de biblioteca menos otimizada que a da Intel.
