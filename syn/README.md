@@ -4,8 +4,9 @@
 
 Síntese no Cadence Genus 25.13 com a biblioteca gsclib045 (GPDK de 45 nm da Cadence), corner
 *slow* (0,9 V, 125 °C), para as três configurações da malha sistólica: `ARRAY_SIZE` = 2, 4 e 8.
-Cada configuração é sintetizada com dois períodos de clock: 10 ns, para comparar área, e 2 ns,
-para medir a frequência máxima.
+Cada configuração é sintetizada com três períodos de clock: 2 ns, para medir o período mínimo;
+5 ns (200 MHz), o ponto de operação adotado, de onde vêm área, potência e vazão; e 10 ns, como
+referência de área mínima.
 
 ## O que é sintetizado
 
@@ -104,18 +105,22 @@ copiado para `reports/` deve ser o mais recente.
     medida em 0,95 ns.
 - **Frequência máxima:** com T = 2 ns o timing falha de propósito; o período mínimo de cada
   caminho é T − WNS.
+- **Ponto de operação:** com o período mínimo em ~4,8 ns, a análise usa T = 5 ns (200 MHz), em
+  que as três configurações fecham o timing com slack 0.
 
 ## Resultados
 
-Área com T = 10 ns:
+Área a 200 MHz (T = 5 ns, slack 0 nas três):
 
 | Bloco (µm²) | S = 2 | S = 4 | S = 8 |
 |---|---|---|---|
-| Malha (MACs e skews) | 3 301 | 13 810 | 56 396 |
-| Buffers e controle do acelerador | 5 104 | 10 340 | 21 749 |
-| DMA | 5 754 | 5 713 | 5 750 |
-| CPU (com a ROM) | 14 090 | 14 086 | 14 086 |
-| **Total** | **28 331** | **44 029** | **98 061** |
+| Malha (MACs e skews) | 3 790 | 15 635 | 63 685 |
+| Buffers e controle do acelerador | 5 260 | 10 516 | 21 936 |
+| DMA | 5 837 | 5 848 | 5 832 |
+| CPU (com a ROM) | 16 155 | 16 058 | 16 095 |
+| **Total** | **31 123** | **48 137** | **107 628** |
+| Total a 100 MHz (T = 10 ns) | 28 331 | 44 029 | 98 061 |
+| Total com T = 2 ns | 34 207 | 53 382 | 121 957 |
 
 Período mínimo, das sínteses com T = 2 ns:
 
@@ -130,15 +135,19 @@ Matriz de teste 8 × 8 × 24 (operação 2 do teste dirigido):
 | | S = 2 | S = 4 | S = 8 |
 |---|---|---|---|
 | Ciclos (CYCLES) | 3 681 | 1 769 | 891 |
-| Tempo a ~210 MHz | 17,7 µs | 8,4 µs | 4,2 µs |
-| Vazão por área do sistema | 3 070 MMAC/s/mm² | **4 160 MMAC/s/mm²** | 3 690 MMAC/s/mm² |
+| Tempo a 200 MHz | 18,4 µs | 8,85 µs | 4,46 µs |
+| Vazão | 83,5 MMAC/s | 173,7 MMAC/s | 344,8 MMAC/s |
+| Vazão por área do sistema | 2 682 MMAC/s/mm² | **3 608 MMAC/s/mm²** | 3 203 MMAC/s/mm² |
+| Potência a 200 MHz | 1,81 mW | 3,00 mW | 7,58 mW |
+| Energia por multiplicação | 33,2 nJ | **26,5 nJ** | 33,8 nJ |
 
 - A malha cresce ~4,1 vezes a cada vez que S dobra (S² MACs); CPU e DMA ficam constantes.
-- O sistema fica em ~210 MHz nas três configurações: o caminho crítico é o da CPU de ciclo
+- Chegar a 200 MHz custa ~10% de área em relação a 100 MHz (+9,3% a +9,9%).
+- O período mínimo fica em ~4,8 ns nas três configurações: o caminho crítico é o da CPU de ciclo
   único, não o da malha.
 - Os ciclos caem pela metade, e não para um quarto, quando S dobra: o DMA carrega um elemento a
   cada 2 ciclos, e a carga ocupa 83% a 87% do tempo.
-- S = 4 tem a melhor vazão por área.
+- S = 4 tem a melhor vazão por área e a menor energia por multiplicação.
 
 ## Experimento da RAM
 
@@ -154,6 +163,6 @@ genus -execute "set DMEM_KB 1" -f ../scripts/genus_dmem.tcl -log genus_dmem_1k.l
 | 4 KB | ~420 000 µm² (projetado) | — | não terminou: excedeu os 7,7 GB do WSL |
 | SRAM dual-port de 4 KB (estimada) | ~25 000–50 000 µm² | ~0,5–1 ns | — |
 
-A RAM de 1 KB com flip-flops já tem 2,4 vezes a área do sistema inteiro com S = 4. A estimativa
+A RAM de 1 KB com flip-flops já tem 2,2 vezes a área do sistema inteiro com S = 4 a 200 MHz. A estimativa
 da SRAM parte de uma célula de 6 transistores de 0,346 µm² em 45 nm, com fator 1,3 para a
 célula de duas portas e a periferia ocupando 40% a 60% da macro.

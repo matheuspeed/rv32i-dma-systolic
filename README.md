@@ -173,9 +173,10 @@ com a memória de dados modelada como macro SRAM externa, para `ARRAY_SIZE` = 2,
 
 | | S = 2 | S = 4 | S = 8 |
 |---|---|---|---|
-| Área (T = 10 ns) | 28 331 µm² | 44 029 µm² | 98 061 µm² |
-| Frequência do sistema | 208 MHz | 211 MHz | 210 MHz |
+| Área a 200 MHz (T = 5 ns) | 31 123 µm² | 48 137 µm² | 107 628 µm² |
+| Período mínimo | 4,80 ns | 4,74 ns | 4,77 ns |
 | Ciclos (8 × 8 × 24) | 3 681 | 1 769 | 891 |
+| Vazão por área a 200 MHz | 2 682 MMAC/s/mm² | **3 608 MMAC/s/mm²** | 3 203 MMAC/s/mm² |
 
 Scripts, restrições, como rodar, decisões e relatórios em **[`syn/README.md`](syn/README.md)**.
 

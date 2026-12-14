@@ -18,6 +18,9 @@ sim/imem.hex
 
 # Genus (os relatórios .rpt em syn/reports/ SÃO versionados)
 genus.cmd*
+*.cmd
+*.cmd[0-9]*
+.rs_*.tstamp
 genus.log*
 fv/
 syn/work/
