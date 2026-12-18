@@ -180,6 +180,11 @@ com a memória de dados modelada como macro SRAM externa, para `ARRAY_SIZE` = 2,
 
 Scripts, restrições, como rodar, decisões e relatórios em **[`syn/README.md`](syn/README.md)**.
 
+## Relatório e apresentação
+
+- Relatório técnico final: [`docs/report/relatorio_final.pdf`](docs/report/relatorio_final.pdf)
+- Slides da apresentação final: [`docs/slides/apresentacao_final.pdf`](docs/slides/apresentacao_final.pdf)
+
 ## Como gerar o .hex a partir do Assembly
 
 ```sh
@@ -198,7 +203,7 @@ na mesma pasta do `.asm`.
 | Parcial 2 | 14/11/2026 | RTL do MAC e da malha sistólica + testbench unitário (2×2 e 4×4) | ✅ |
 | Parcial 3 | 22/11/2026 | RTL do DMA e da memória compartilhada + testbench sem CPU | ✅ |
 | Parcial 4 | 13/12/2026 | Top-level, firmware e verificação UVM | ✅ |
-| Final | 18–19/12/2026 | Síntese de 3 configurações, relatório técnico e apresentação | ⏳ |
+| Final | 18–19/12/2026 | Síntese de 3 configurações, relatório técnico e apresentação | ✅ [relatório](docs/report/relatorio_final.pdf) · [slides](docs/slides/apresentacao_final.pdf) |
 
 ## Equipe
 
